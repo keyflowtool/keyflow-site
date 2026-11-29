@@ -158,7 +158,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <h1>What's new in <span>KeyFlow</span></h1>
       <p>Updates are free, and each one installs on top of the version you have.</p>
       <div class="head-row">
-        <a class="pill cur" id="latest-pill" href="#v1.7.5">Latest: 1.7.5</a>
+        <a class="pill cur" id="latest-pill" href="#v1.7.6">Latest: 1.7.6</a>
       </div>
     </div>
   </section>
@@ -197,6 +197,8 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   addEventListener("pageshow", e => { if (e.persisted) { kfMoved = false; toTop(); } });
   // n = new, i = improved, f = fixed
   const R = [
+    { v:"1.7.6", d:"2026-11-29", t:"Ghost Poses fix", c:[
+      ["f","<b>Ghost Poses:</b> Maya could freeze when you moved an animated control while a Smear was stretching the same mesh. Ghosts now update once, with the stretched shape."]]},
     { v:"1.7.5", d:"2026-11-29", t:"New tool: Ghost Poses", big:true, c:[
       ["n","<b>Ghost Poses.</b> Freeze 3D copies of your character's poses and see them from any camera while you animate. The rig is never touched."],
       ["n","<b>Ghost Frame</b>, <b>Ghost Keys</b> (the keys of the character's controls) and <b>Ghost Range</b> with a Step."],
