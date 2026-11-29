@@ -158,7 +158,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <h1>What's new in <span>KeyFlow</span></h1>
       <p>Updates are free, and each one installs on top of the version you have.</p>
       <div class="head-row">
-        <a class="pill cur" id="latest-pill" href="#v1.7.4">Latest: 1.7.4</a>
+        <a class="pill cur" id="latest-pill" href="#v1.7.5">Latest: 1.7.5</a>
       </div>
     </div>
   </section>
@@ -197,6 +197,13 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   addEventListener("pageshow", e => { if (e.persisted) { kfMoved = false; toTop(); } });
   // n = new, i = improved, f = fixed
   const R = [
+    { v:"1.7.5", d:"2026-11-29", t:"New tool: Ghost Poses", big:true, c:[
+      ["n","<b>Ghost Poses.</b> Freeze 3D copies of your character's poses and see them from any camera while you animate. The rig is never touched."],
+      ["n","<b>Ghost Frame</b>, <b>Ghost Keys</b> (the keys of the character's controls) and <b>Ghost Range</b> with a Step."],
+      ["n","<b>Show:</b> past poses only, or past and upcoming poses. Poses fade in and out smoothly as you move through time."],
+      ["n","Ghosts update by themselves when you edit the animation of their frame; <b>lock</b> a ghost to keep it as it is."],
+      ["n","One default color plus your own color for each ghost (40 colors or any custom color)."],
+      ["n","<b>Opacity</b>, <b>Fade</b>, light styles and a tight outline. Your settings are remembered, and ghosts are saved with the scene."]]},
     { v:"1.7.4", d:"2026-11-27", t:"Security update", big:true, c:[
       ["i","<b>License window:</b> \"Someone shared a seat with you?\" now also shows while the free trial is active."],
       ["i","<b>User guide:</b> new \"Your second computer\" section with the steps to activate KeyFlow on your second computer."]]},
