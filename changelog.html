@@ -158,7 +158,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <h1>What's new in <span>KeyFlow</span></h1>
       <p>Updates are free, and each one installs on top of the version you have.</p>
       <div class="head-row">
-        <a class="pill cur" id="latest-pill" href="#v1.7.6">Latest: 1.7.6</a>
+        <a class="pill cur" id="latest-pill" href="#v1.7.7">Latest: 1.7.7</a>
       </div>
     </div>
   </section>
@@ -197,6 +197,17 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   addEventListener("pageshow", e => { if (e.persisted) { kfMoved = false; toTop(); } });
   // n = new, i = improved, f = fixed
   const R = [
+    { v:"1.7.7", d:"2026-11-30", t:"IK / FK Switch, rebuilt", big:true, c:[
+      ["n","<b>IK / FK Switch:</b> new, simpler window. The FK / IK button that is lit shows the current mode; press the other one to switch."],
+      ["n","<b>Convert Range</b> turns the animation of a limb into FK or IK over a range (red range, selected keys, or from the current frame on), and it looks the same."],
+      ["n","<b>AUTO</b> works from any control of the arm or leg, not only the switch control."],
+      ["n","The limb setup is saved with the scene: whoever opens it gets it."],
+      ["i","<b>AUTO</b> detects more rigs correctly (legs mixed with color blend nodes, soft IK legs, controls with the same name on both sides)."],
+      ["i","Switching to FK keeps the hand's rotation on rigs where the hand is its own joint, and keys the real FK controls."],
+      ["i","Switching keeps the animation before the switch exactly as it was, even when the switch attribute had no keys."],
+      ["i","Cleaner keys: only the channels that change are keyed, and repeated switches no longer make waves in the curves."],
+      ["i","The selection and the rig's locked channels stay as they were."],
+      ["i","A clear message when the switch attribute is locked or driven by the rig."]]},
     { v:"1.7.6", d:"2026-11-29", t:"Ghost Poses fix", c:[
       ["f","<b>Ghost Poses:</b> Maya could freeze when you moved an animated control while a Smear was stretching the same mesh. Ghosts now update once, with the stretched shape."]]},
     { v:"1.7.5", d:"2026-11-29", t:"New tool: Ghost Poses", big:true, c:[
