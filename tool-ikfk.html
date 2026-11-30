@@ -5,7 +5,7 @@
 <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IK / FK Switch – KeyFlow for Maya</title>
-<meta name="description" content="IK / FK Switch, a KeyFlow tool for Maya: Switch a limb between IK and FK with no pop.">
+<meta name="description" content="IK / FK Switch, a KeyFlow tool for Maya: Switch a limb between IK and FK with no pop, on one frame or a whole range.">
 <link rel="stylesheet" href="fonts.css?v=fc069dab">
 <script src="smooth-scroll.js?v=43386a2a" defer></script>
 <script src="mobile-nav.js?v=a57ad6d0" defer></script>
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeyFlow">
 <meta property="og:title" content="IK / FK Switch – KeyFlow for Maya">
-<meta property="og:description" content="IK / FK Switch, a KeyFlow tool for Maya: Switch a limb between IK and FK with no pop.">
+<meta property="og:description" content="IK / FK Switch, a KeyFlow tool for Maya: Switch a limb between IK and FK with no pop, on one frame or a whole range.">
 <meta property="og:url" content="https://keyflowtool.com/tool-ikfk.html">
 <meta property="og:image" content="https://keyflowtool.com/og-image.jpg?v=20261129">
 <meta property="og:image:width" content="1200">
@@ -323,6 +323,8 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .prose p{margin:0 0 14px} .prose p:last-child{margin-bottom:0}
 /* "Good for:" and "Tip:" labels in the brand orange so they stand out from the text. */
 .prose b{color:var(--orange);font-weight:700}
+.prose .opt{display:block;padding-left:1.2em}
+.prose .opt b{color:var(--lime)}
 .prose ul{margin:0 0 14px;padding-left:1.1em} .prose li{margin:4px 0}
 .keys-list{display:grid;gap:10px;max-width:46em}
 .keys-list div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -377,10 +379,10 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <div>
         <div class="row"><span class="cat">Temp</span></div>
         <h1>IK&nbsp;/&nbsp;FK Switch</h1>
-        <p class="lede">Switch a limb between IK and FK with no pop.</p>
+        <p class="lede">Switch a limb between IK and FK with no pop, on one frame or a whole range.</p>
       </div>
       <div class="tclip" id="tclip">
-        <video id="tclip-video" data-src="media/tools/ikfk.mp4" muted loop playsinline preload="metadata" aria-label="IK / FK Switch in action"></video>
+        <video id="tclip-video" data-src="media/tools/ikfk.mp4?v=20261130" poster="media/tools/posters/ikfk.jpg?v=20261130" muted loop playsinline preload="metadata" aria-label="IK / FK Switch in action"></video>
         <div class="tclip-dots" id="tclip-dots" hidden></div>
       </div>
     </div>
@@ -390,8 +392,16 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     <div class="wrap">
       <h2>What it does</h2>
       <div class="prose">
-<p>Switch a limb between IK and FK with no pop: the pose is matched so the limb stays in place. Select the control with the IK/FK attribute and KeyFlow sets up the rest.</p>
-<p><b>Good for:</b> planting a hand or foot, then swinging it freely in FK.</p>
+<p>Select any control of the arm or leg and press <b>AUTO</b>: KeyFlow reads the rig and fills the whole limb. Once per limb, saved with the scene.</p>
+<p><b>Switch:</b>
+<span class="opt"><b>FK / IK:</b> goes to that mode on this frame with no pose jump.</span>
+<span class="opt"><b>Keys:</b> keys the new pose and keeps the animation before it.</span>
+<b>Range:</b>
+<span class="opt"><b>|← FK / IK →|:</b> converts the animation to FK or IK, and it looks the same.</span>
+<span class="opt"><b>Range:</b> the red range, the selected keys, or from this frame on.</span></p>
+<p><b>Esc</b> cancels with nothing left half done, and one <b>Ctrl+Z</b> undoes the whole conversion.<br>
+<b>Edit definition:</b> fix a field by hand: FK controls, IK, pole vector, joints or the FK/IK attribute.</p>
+<p><b>Good for:</b> planting a hand or foot in IK, then swinging it freely in FK.</p>
       </div>
     </div>
   </section>
