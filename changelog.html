@@ -158,7 +158,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <h1>What's new in <span>KeyFlow</span></h1>
       <p>Updates are free, and each one installs on top of the version you have.</p>
       <div class="head-row">
-        <a class="pill cur" id="latest-pill" href="#v1.7.7">Latest: 1.7.7</a>
+        <a class="pill cur" id="latest-pill" href="#v1.7.8">Latest: 1.7.8</a>
       </div>
     </div>
   </section>
@@ -197,6 +197,9 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   addEventListener("pageshow", e => { if (e.persisted) { kfMoved = false; toTop(); } });
   // n = new, i = improved, f = fixed
   const R = [
+    { v:"1.7.8", d:"2026-12-05", t:"New tool: Master Pivot", big:true, c:[
+      ["n","<b>Master Pivot.</b> Turn the whole character around any control or vertex, and rework its root, master or COG on any frame. Your keys are not touched."],
+      ["i","Uninstalling KeyFlow no longer removes your license."]]},
     { v:"1.7.7", d:"2026-11-30", t:"IK / FK Switch, rebuilt", big:true, c:[
       ["n","<b>IK / FK Switch:</b> new, simpler window. The FK / IK button that is lit shows the current mode; press the other one to switch."],
       ["n","<b>Convert Range</b> turns the animation of a limb into FK or IK over a range (red range, selected keys, or from the current frame on), and it looks the same."],
