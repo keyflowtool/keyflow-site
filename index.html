@@ -206,6 +206,10 @@ section{scroll-margin-top:80px}
 /* Home card with a real clip (m.clip): first frame at rest, shade on, title always visible. */
 .card.has-frame .prev-media{opacity:1;transition:none}   /* 2026-11-01 (user): poster at once, no fade */
 .card.text-front.has-frame .prev::after{opacity:1;transition:none}
+/* 2026-12-06 (user): home module title CENTERED on the image; on hover it fades out over 1 s (60 frames at 60 Hz)
+   and fades back in over 1 s when the cursor leaves. */
+.card.text-front .prev .big{margin:auto 0;text-align:center;transition:opacity 1s ease-in-out}
+.card.text-front:hover .prev .big{opacity:0}
 .card.media-on .hint{opacity:0}
 .hint{position:absolute;right:14px;bottom:12px;font:700 10px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.5);transition:opacity .2s}
 .card:hover .hint{opacity:0}
