@@ -190,7 +190,10 @@ section{scroll-margin-top:80px}
 .card.has-frame:hover .prev .big,.card.has-frame:hover .prev::after{opacity:0}
 /* 2026-11-01 (user: posters at once, no fade): the poster is written in the card, so the browser fetches it with
    the page; the card starts with .has-frame. The hover clip goes on top of it (JS puts it after the poster). */
-.prev-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.prev-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:0}
+/* 2026-12-06 (user: posters drew top to bottom while downloading): each poster stays hidden until it is fully
+   loaded and decoded, then shows whole at once, no fade. fetchpriority=high asks for them first. */
+.prev-poster.ok{opacity:1}
 .card.media-on .hint{opacity:0}
 .hint{position:absolute;right:14px;bottom:12px;font:700 10px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.5);transition:opacity .2s}
 .card:hover .hint{opacity:0}
@@ -396,7 +399,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <div class="grid">
         <article class="card tool-card has-frame" id="al" data-v="20261121" style="--g:#92565e">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="media/tools/posters/al.jpg?v=20261121" alt="" decoding="async" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+            <img class="prev-poster" src="media/tools/posters/al.jpg?v=20261121" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
             <div class="big">Align Objects</div>
           </div>
           <div class="info">
@@ -407,7 +410,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         </article>
         <article class="card tool-card has-frame" id="ao" data-v="20261122" style="--g:#92565e">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="media/tools/posters/ao.jpg?v=20261122" alt="" decoding="async" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+            <img class="prev-poster" src="media/tools/posters/ao.jpg?v=20261122" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
             <div class="big">Axis Orient</div>
           </div>
           <div class="info">
@@ -418,7 +421,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         </article>
         <article class="card tool-card has-frame" id="mm" data-v="20261122" style="--g:#92565e">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="media/tools/posters/mm.jpg?v=20261122" alt="" decoding="async" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+            <img class="prev-poster" src="media/tools/posters/mm.jpg?v=20261122" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
             <div class="big">Micro Manipulator</div>
           </div>
           <div class="info">
@@ -508,7 +511,9 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       vid.addEventListener("error", () => { el.dataset.nomedia = "1"; el.classList.remove("media-on", "has-frame"); });
       vid.src = `media/tools/${el.dataset.clip || el.id}.mp4` + (el.dataset.v ? `?v=${el.dataset.v}` : "");  // data-v = same version as the tool page; data-clip = which of its clips the card shows (default the main one)
       const pp = prev.querySelector(".prev-poster");   // 2026-11-01: the poster written in the card; the clip goes on top
-      if (pp) { vid.poster = pp.getAttribute("src"); pp.after(vid); } else prev.prepend(vid);
+      if (pp) { const setP = () => { vid.poster = pp.getAttribute("src"); };   // 2026-12-06: the poster only once it is whole
+        if (pp.complete && pp.naturalWidth) setP(); else pp.addEventListener("load", setP, { once: true });
+        pp.after(vid); } else prev.prepend(vid);
     };
     // 2026-10-23 RULE: a card with a real clip (data-v) shows its FIRST FRAME at rest, under the title.
     if (el.dataset.v && !reduced()) {
