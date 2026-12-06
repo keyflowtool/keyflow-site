@@ -210,10 +210,10 @@ section{scroll-margin-top:80px}
    and fades back in over 1 s when the cursor leaves. */
 .card.text-front .prev .big{margin:auto 0;text-align:center;transition:opacity 1s ease-in-out}
 .card.text-front:hover .prev .big{opacity:0}
-/* 2026-12-06 (user): the shade goes and comes back with the title, 1 s. The 1 s transition starts only after the first
-   hover (.hov-seen), so the shade still appears at once with the poster when the page loads. */
+/* 2026-12-06 (user): the shade goes and comes back with the title, 1 s. The 1 s transition is switched on two frames
+   AFTER the poster shows (.shade-ready), so the shade appears at once on load and fades from the very first hover. */
 .card.text-front:hover .prev::after{opacity:0}
-.card.text-front.hov-seen .prev::after,.card.text-front.has-frame.hov-seen .prev::after{transition:opacity 1s ease-in-out}
+.card.text-front.shade-ready .prev::after,.card.text-front.has-frame.shade-ready .prev::after{transition:opacity 1s ease-in-out}
 .card.media-on .hint{opacity:0}
 .hint{position:absolute;right:14px;bottom:12px;font:700 10px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.5);transition:opacity .2s}
 .card:hover .hint{opacity:0}
@@ -661,6 +661,8 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       cards.forEach(c => io.observe(c));
     });
   };
+  // 2026-12-06: poster on at once, then (two frames later) the 1 s shade fade is switched on for hover.
+  const frameOn = c => { c.classList.add("has-frame"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("shade-ready"))); };
   const tryRows = () => {
     for (const [, r] of [...rows.entries()].sort((a, b) => a[0] - b[0])) {
       if (r.done) continue;
@@ -671,7 +673,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       if (!all && performance.now() - r.seenAt < 3000) { setTimeout(tryRows, 60); return; }
       r.done = true;
       const t = Math.max(performance.now(), lastRow + 80); lastRow = t; r.at = t;
-      setTimeout(() => r.ready.forEach(c => c.classList.add("has-frame")), Math.max(0, t - performance.now()));
+      setTimeout(() => r.ready.forEach(frameOn), Math.max(0, t - performance.now()));
     }
   };
   const revealFrame = el => {
@@ -679,7 +681,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
     const r = rows.get(el.offsetTop);
     if (!r) return;
     r.ready.add(el);
-    if (r.done) setTimeout(() => el.classList.add("has-frame"), Math.max(0, r.at - performance.now()));
+    if (r.done) setTimeout(() => frameOn(el), Math.max(0, r.at - performance.now()));
     else tryRows();
   };
   function attachClip(el, src, frame) {
@@ -706,7 +708,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "media/tools/posters/$1.jpg");
       if (ps.includes("/posters/")) {
         const im = new Image();
-        im.onload = () => { vid.poster = ps; el.classList.add("has-frame"); };   // 2026-11-01 (user): at once, no row wait
+        im.onload = () => { vid.poster = ps; frameOn(el); };   // 2026-11-01 (user): at once, no row wait
         im.onerror = sinPoster;
         im.src = ps;
       } else sinPoster();
@@ -735,7 +737,6 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
     modules.forEach((m, i) => {
       const el = document.createElement("article");
       el.className = m.clean ? "card" : "card text-front"; el.dataset.f = m.title; el.tabIndex = 0;
-      el.addEventListener("mouseenter", () => el.classList.add("hov-seen"), { once: true });  // 2026-12-06: shade fade only after the first hover
       el.style.setProperty("--g", m.g);
       el.setAttribute("aria-label", `${m.title}: open the module page`);
       el.innerHTML = `
