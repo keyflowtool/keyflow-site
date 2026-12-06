@@ -210,6 +210,10 @@ section{scroll-margin-top:80px}
    and fades back in over 1 s when the cursor leaves. */
 .card.text-front .prev .big{margin:auto 0;text-align:center;transition:opacity 1s ease-in-out}
 .card.text-front:hover .prev .big{opacity:0}
+/* 2026-12-06 (user): the shade goes and comes back with the title, 1 s. The 1 s transition starts only after the first
+   hover (.hov-seen), so the shade still appears at once with the poster when the page loads. */
+.card.text-front:hover .prev::after{opacity:0}
+.card.text-front.hov-seen .prev::after,.card.text-front.has-frame.hov-seen .prev::after{transition:opacity 1s ease-in-out}
 .card.media-on .hint{opacity:0}
 .hint{position:absolute;right:14px;bottom:12px;font:700 10px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.5);transition:opacity .2s}
 .card:hover .hint{opacity:0}
@@ -731,6 +735,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
     modules.forEach((m, i) => {
       const el = document.createElement("article");
       el.className = m.clean ? "card" : "card text-front"; el.dataset.f = m.title; el.tabIndex = 0;
+      el.addEventListener("mouseenter", () => el.classList.add("hov-seen"), { once: true });  // 2026-12-06: shade fade only after the first hover
       el.style.setProperty("--g", m.g);
       el.setAttribute("aria-label", `${m.title}: open the module page`);
       el.innerHTML = `
