@@ -196,7 +196,12 @@ section{scroll-margin-top:80px}
 .prev-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:0}
 /* 2026-12-06 (user: posters drew top to bottom while downloading): each poster stays hidden until it is fully
    loaded and decoded, then shows whole at once, no fade. fetchpriority=high asks for them first. */
-html.posters-ok .prev-poster.ok{opacity:1;transition:opacity .15s ease-out}  /* 2026-12-07 (user): a very quick fade in, not instant */
+html.posters-ok .prev-poster.ok{opacity:1}
+/* 2026-12-07 (user): the WHOLE tool card (not only its image) fades in quickly, ONE BY ONE left to right, once every poster is ready;
+   no empty boxes before. Delay per card set by the kfPoster script (DOMContentLoaded). */
+html.kf-wait:not(.posters-ok) .tool-card{opacity:0}
+html.posters-ok .tool-card{animation:kfCardIn .22s ease-out both}
+@keyframes kfCardIn{from{opacity:0}to{opacity:1}}
 /* 2026-12-07 (user, Chrome: posters still came one by one): at rest the clip layer is hidden over a card poster; it painted its own copy of the poster as soon as each one arrived, over the group wait. It shows only while playing (hover). */
 .card:not(.media-on) .prev-poster ~ .prev-media{opacity:0}
 .card.has-frame .prev::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -362,7 +367,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 </style>
-<script>/* 2026-12-06 (user): the tool posters appear ALL TOGETHER, not one by one as each arrives. Each poster marks itself ready when decoded (or removed on error); when every poster of the page is ready, html gets "posters-ok". Safety: after 2.5 s the ready ones show anyway. */window.kfPoster=function(){if(document.readyState==="loading")return;var p=document.querySelectorAll(".prev-poster");for(var i=0;i<p.length;i++){if(!p[i].classList.contains("ok"))return}document.documentElement.classList.add("posters-ok")};document.addEventListener("DOMContentLoaded",function(){kfPoster();setTimeout(function(){document.documentElement.classList.add("posters-ok")},2500)});</script>
+<script>/* 2026-12-06 (user): the tool posters appear ALL TOGETHER, not one by one as each arrives. Each poster marks itself ready when decoded (or removed on error); when every poster of the page is ready, html gets "posters-ok". Safety: after 2.5 s the ready ones show anyway. */window.kfPoster=function(){if(document.readyState==="loading")return;var p=document.querySelectorAll(".prev-poster");for(var i=0;i<p.length;i++){if(!p[i].classList.contains("ok"))return}document.documentElement.classList.add("posters-ok")};document.documentElement.classList.add("kf-wait");document.addEventListener("DOMContentLoaded",function(){var q=document.querySelectorAll(".tool-card");for(var j=0;j<q.length;j++)q[j].style.animationDelay=Math.min(j*70,1000)+"ms";kfPoster();setTimeout(function(){document.documentElement.classList.add("posters-ok")},2500)});</script>
 <style>:root{--display:"Fredoka","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--body:"Figtree","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}body{line-break:strict}</style>
 </head>
 <body>
