@@ -5,7 +5,8 @@
   const alts = [...document.querySelectorAll('link[rel="alternate"][hreflang]')]
     .filter(l => l.hreflang !== "x-default");
   const wrap = document.querySelector("header.nav .wrap");
-  if (alts.length < 2 || !wrap) return;
+  const navReady = () => { const h = document.querySelector("header.nav"); if (h) h.classList.add("kf-ready"); };  // 2026-12-07: the top bar fades in whole once this button is in place (fonts.css)
+  if (alts.length < 2 || !wrap) { navReady(); return; }
   const NAMES = { en: "English", es: "Español", pt: "Português", fr: "Français", ja: "日本語", zh: "中文" };
   const cur = (document.documentElement.lang || "en").slice(0, 2);
 
@@ -61,6 +62,7 @@
   box.append(btn, menu);
   const trial = wrap.querySelector(".btn");
   wrap.insertBefore(box, trial || null);
+  navReady();
 
   const open = on => {
     menu.hidden = !on;
