@@ -196,7 +196,7 @@ section{scroll-margin-top:80px}
 .prev-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:0}
 /* 2026-12-06 (user: posters drew top to bottom while downloading): each poster stays hidden until it is fully
    loaded and decoded, then shows whole at once, no fade. fetchpriority=high asks for them first. */
-.prev-poster.ok{opacity:1}
+html.posters-ok .prev-poster.ok{opacity:1}
 .card.has-frame .prev::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62) 100%);transition:opacity .67s ease-in-out}
 .card.has-frame .prev .big{position:relative;z-index:2;transition:opacity .67s ease-in-out}
@@ -359,6 +359,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 </style>
+<script>/* 2026-12-06 (user): the tool posters appear ALL TOGETHER, not one by one as each arrives. Each poster marks itself ready when decoded (or removed on error); when every poster of the page is ready, html gets "posters-ok". Safety: after 2.5 s the ready ones show anyway. */window.kfPoster=function(){if(document.readyState==="loading")return;var p=document.querySelectorAll(".prev-poster");for(var i=0;i<p.length;i++){if(!p[i].classList.contains("ok"))return}document.documentElement.classList.add("posters-ok")};document.addEventListener("DOMContentLoaded",function(){kfPoster();setTimeout(function(){document.documentElement.classList.add("posters-ok")},2500)});</script>
 <style>:root{--display:"Fredoka","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--body:"Figtree","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}body{line-break:strict}</style>
 </head>
 <body>
@@ -416,7 +417,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       </nav>
       <div class="grid">
         <article class="card tool-card has-frame" id="to" data-v="20261031" style="--g:#1a3a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/to.jpg?v=20261031" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/to.jpg?v=20261031" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Time Offsetter</div>
           </div>
           <div class="info">
@@ -426,7 +427,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="tos" data-v="20261031" style="--g:#1a3a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/tos.jpg?v=20261031" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/tos.jpg?v=20261031" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Time&nbsp;Offsetter Stagger</div>
           </div>
           <div class="info">
@@ -436,7 +437,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="go" data-v="20261031b" style="--g:#1a3a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/go.jpg?v=20261031b" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/go.jpg?v=20261031b" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Global Offset</div>
           </div>
           <div class="info">
@@ -446,7 +447,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="ot" data-v="20261031" style="--g:#1a3a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/ot.jpg?v=20261031" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/ot.jpg?v=20261031" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">On Twos</div>
           </div>
           <div class="info">
@@ -456,7 +457,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="ft" data-v="20261101c" style="--g:#1a3a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/ft.jpg?v=20261101c" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/ft.jpg?v=20261101c" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Follow Through</div>
           </div>
           <div class="info">
@@ -466,7 +467,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="dy" data-v="20261101" style="--g:#1a3a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/dy.jpg?v=20261101" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/dy.jpg?v=20261101" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Dynamics</div>
           </div>
           <div class="info">
@@ -476,7 +477,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="stm" data-v="20261101" style="--g:#1a3a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/stm.jpg?v=20261101" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok'))" onerror="this.closest('.card').classList.remove('has-frame');this.remove()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/stm.jpg?v=20261101" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Space Timing</div>
           </div>
           <div class="info">
