@@ -197,6 +197,8 @@ section{scroll-margin-top:80px}
 /* 2026-12-06 (user: posters drew top to bottom while downloading): each poster stays hidden until it is fully
    loaded and decoded, then shows whole at once, no fade. fetchpriority=high asks for them first. */
 html.posters-ok .prev-poster.ok{opacity:1}
+/* 2026-12-07 (user, Chrome: posters still came one by one): at rest the clip layer is hidden over a card poster; it painted its own copy of the poster as soon as each one arrived, over the group wait. It shows only while playing (hover). */
+.card:not(.media-on) .prev-poster ~ .prev-media{opacity:0}
 .card.has-frame .prev::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62) 100%);transition:opacity .67s ease-in-out}
 .card.has-frame .prev .big{position:relative;z-index:2;transition:opacity .67s ease-in-out}
