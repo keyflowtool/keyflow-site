@@ -717,7 +717,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         if (vid.readyState >= 2) revealFrame(el); else vid.addEventListener("loadeddata", () => revealFrame(el), { once: true });
         if (vid.readyState >= 1) vid.currentTime = 0.001; else vid.addEventListener("loadedmetadata", () => { vid.currentTime = 0.001; }, { once: true });
       };
-      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.jpg");
+      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
       if (ps.includes("/posters/")) {
         const im = new Image();
         im.onload = () => { vid.poster = ps; frameOn(el); };   // 2026-11-01 (user): at once, no row wait

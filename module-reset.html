@@ -421,7 +421,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       </nav>
       <div class="grid">
         <article class="card tool-card has-frame" id="rs" data-v="20261104" style="--g:#6b2020">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rs.jpg?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rs.webp?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Reset All</div>
           </div>
           <div class="info">
@@ -431,7 +431,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="rsp" data-v="20261104" style="--g:#6b2020">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rsp.jpg?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rsp.webp?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Reset Position</div>
           </div>
           <div class="info">
@@ -441,7 +441,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="rsr" data-v="20261104" style="--g:#6b2020">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rsr.jpg?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rsr.webp?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Reset Rotation</div>
           </div>
           <div class="info">
@@ -451,7 +451,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="rss" data-v="20261104" style="--g:#6b2020">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rss.jpg?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="media/tools/posters/rss.webp?v=20261104" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Reset Scale</div>
           </div>
           <div class="info">
@@ -558,7 +558,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         if (vid.readyState >= 2) revealFrame(el); else vid.addEventListener("loadeddata", () => revealFrame(el), { once: true });
         if (vid.readyState >= 1) vid.currentTime = 0.001; else vid.addEventListener("loadedmetadata", () => { vid.currentTime = 0.001; }, { once: true });
       };
-      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "media/tools/posters/$1.jpg");
+      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "media/tools/posters/$1.webp");
       if (ps.includes("/posters/")) {
         const im = new Image();
         im.onload = () => { vid.poster = ps; revealFrame(el); };

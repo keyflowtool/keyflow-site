@@ -419,7 +419,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       </nav>
       <div class="grid">
         <article class="card tool-card has-frame" id="mp" data-v="20261102" style="--g:#4a1a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/mp.jpg?v=20261102" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/mp.webp?v=20261102" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Mirror Pose</div>
           </div>
           <div class="info">
@@ -429,7 +429,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           </div>
         </article>
         <article class="card tool-card has-frame" id="ma" data-v="20261103" style="--g:#4a1a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/ma.jpg?v=20261103" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/ma.webp?v=20261103" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Mirror Animation</div>
           </div>
           <div class="info">
@@ -536,7 +536,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         if (vid.readyState >= 2) revealFrame(el); else vid.addEventListener("loadeddata", () => revealFrame(el), { once: true });
         if (vid.readyState >= 1) vid.currentTime = 0.001; else vid.addEventListener("loadedmetadata", () => { vid.currentTime = 0.001; }, { once: true });
       };
-      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.jpg");
+      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
       if (ps.includes("/posters/")) {
         const im = new Image();
         im.onload = () => { vid.poster = ps; revealFrame(el); };

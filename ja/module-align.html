@@ -422,7 +422,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <div class="grid">
         <article class="card tool-card has-frame" id="al" data-v="20261121" style="--g:#92565e">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="../media/tools/posters/al.jpg?v=20261121" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+            <img class="prev-poster" src="../media/tools/posters/al.webp?v=20261121" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Align Objects</div>
           </div>
           <div class="info">
@@ -433,7 +433,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         </article>
         <article class="card tool-card has-frame" id="ao" data-v="20261122" style="--g:#92565e">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="../media/tools/posters/ao.jpg?v=20261122" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+            <img class="prev-poster" src="../media/tools/posters/ao.webp?v=20261122" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Axis Orient</div>
           </div>
           <div class="info">
@@ -444,7 +444,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         </article>
         <article class="card tool-card has-frame" id="mm" data-v="20261122" style="--g:#92565e">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="../media/tools/posters/mm.jpg?v=20261122" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+            <img class="prev-poster" src="../media/tools/posters/mm.webp?v=20261122" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Micro Manipulator</div>
           </div>
           <div class="info">
@@ -551,7 +551,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         if (vid.readyState >= 2) revealFrame(el); else vid.addEventListener("loadeddata", () => revealFrame(el), { once: true });
         if (vid.readyState >= 1) vid.currentTime = 0.001; else vid.addEventListener("loadedmetadata", () => { vid.currentTime = 0.001; }, { once: true });
       };
-      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.jpg");
+      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
       if (ps.includes("/posters/")) {
         const im = new Image();
         im.onload = () => { vid.poster = ps; revealFrame(el); };

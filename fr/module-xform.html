@@ -422,7 +422,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <div class="grid">
         <article class="card tool-card has-frame" id="xfcr" data-v="20261120" style="--g:#1a7a5a">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="../media/tools/posters/xfcr.jpg?v=20261120" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+            <img class="prev-poster" src="../media/tools/posters/xfcr.webp?v=20261120" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Copy&nbsp;/ Paste XForm Relationship</div>
           </div>
           <div class="info">
@@ -433,7 +433,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         </article>
         <article class="card tool-card has-frame" id="xfcw" data-v="20261120" style="--g:#1a7a5a">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="../media/tools/posters/xfcw.jpg?v=20261120" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+            <img class="prev-poster" src="../media/tools/posters/xfcw.webp?v=20261120" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Copy&nbsp;/ Paste XForm World&nbsp;Space</div>
           </div>
           <div class="info">
@@ -444,7 +444,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         </article>
         <article class="card tool-card has-frame" id="xf" data-v="20261120" style="--g:#1a7a5a">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="../media/tools/posters/xf.jpg?v=20261120" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+            <img class="prev-poster" src="../media/tools/posters/xf.webp?v=20261120" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Local&nbsp;/ World</div>
           </div>
           <div class="info">
@@ -455,7 +455,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         </article>
         <article class="card tool-card has-frame" id="wl" data-v="20261121" style="--g:#1a7a5a">
           <div class="prev" aria-hidden="true">
-            <img class="prev-poster" src="../media/tools/posters/wl.jpg?v=20261121" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+            <img class="prev-poster" src="../media/tools/posters/wl.webp?v=20261121" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">World Lock</div>
           </div>
           <div class="info">
@@ -562,7 +562,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         if (vid.readyState >= 2) revealFrame(el); else vid.addEventListener("loadeddata", () => revealFrame(el), { once: true });
         if (vid.readyState >= 1) vid.currentTime = 0.001; else vid.addEventListener("loadedmetadata", () => { vid.currentTime = 0.001; }, { once: true });
       };
-      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.jpg");
+      const ps = vid.getAttribute("src").replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
       if (ps.includes("/posters/")) {
         const im = new Image();
         im.onload = () => { vid.poster = ps; revealFrame(el); };
