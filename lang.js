@@ -2,8 +2,14 @@
    list their translations with <link rel="alternate" hreflang="…"> (written by i18n/build_i18n.py), and
    it links straight to the same page in the other language. No redirect, no cookie, nothing sent. */
 (() => {
-  const alts = [...document.querySelectorAll('link[rel="alternate"][hreflang]')]
+  let alts = [...document.querySelectorAll('link[rel="alternate"][hreflang]')]
     .filter(l => l.hreflang !== "x-default");
+  // 2026-12-08 (user: on the Changelog the language button disappeared): a page that stays in English only (release notes)
+  // carries <meta name="kf-lang-homes">; its menu shows English (this page) + the HOME page of every other language.
+  if (alts.length < 2 && document.querySelector('meta[name="kf-lang-homes"]')) {
+    const homes = { en: location.pathname, es: "/es/", pt: "/pt/", fr: "/fr/", ja: "/ja/" };
+    alts = Object.keys(homes).map(k => ({ hreflang: k, getAttribute: () => homes[k] }));
+  }
   const wrap = document.querySelector("header.nav .wrap");
   const navReady = () => { const h = document.querySelector("header.nav"); if (h) h.classList.add("kf-ready"); };  // 2026-12-07: the top bar fades in whole once this button is in place (fonts.css)
   if (alts.length < 2 || !wrap) { navReady(); return; }

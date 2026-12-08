@@ -132,7 +132,7 @@ footer .ft-social svg .dot{fill:currentColor;stroke:none}
 @media (max-width:640px){footer .ft-end.ft-social{display:flex;justify-content:center}}
 /* 2026-12-07 (user: the top bar "se ajusta" while loading): the language button is added by lang.js after the first paint and
    pushed the links left. On pages with translations the bar waits for it, then fades in WHOLE (0.2 s). Safety: shown at 1.5 s anyway. */
-html:has(link[rel=alternate][hreflang]) header.nav:not(.kf-ready) .wrap{opacity:0;animation:kfNavIn .2s ease-out 1.5s forwards}
+html:has(link[rel=alternate][hreflang]) header.nav:not(.kf-ready) .wrap,html:has(meta[name=kf-lang-homes]) header.nav:not(.kf-ready) .wrap{opacity:0;animation:kfNavIn .2s ease-out 1.5s forwards}
 header.nav.kf-ready .wrap{opacity:1;transition:opacity .2s ease-out}
 @keyframes kfNavIn{to{opacity:1}}
 /* 2026-12-08 (user, with a reference site): the top bar is CENTERED on every page. From 901 px (above the phone menu) the WHOLE row
