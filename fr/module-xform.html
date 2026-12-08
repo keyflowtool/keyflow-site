@@ -174,7 +174,7 @@ section{scroll-margin-top:80px}
 /* module cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s,transform .2s ease-out}
-.card:hover,.card:focus-within{border-color:color-mix(in srgb,var(--g) 70%,var(--line-2));transform:scale(1.03);z-index:2;transition:border-color .2s,box-shadow .2s,transform .1s ease-out}
+.card:hover,.card:focus-within{transform:scale(1.03);z-index:2;transition:border-color .2s,box-shadow .2s,transform .1s ease-out}
 .prev{position:relative;aspect-ratio:16/11;max-width:100%;padding:18px;display:flex;flex-direction:column;background:
   radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--g) 55%,transparent),transparent 70%),
   linear-gradient(180deg,color-mix(in srgb,var(--g) 22%,var(--panel-2)),var(--panel-2));border-bottom:1px solid var(--line);overflow:hidden}
@@ -215,9 +215,9 @@ html.kf-wait .tool-card:not(.kf-in){opacity:0}
 .card:hover .hint{opacity:0}
 /* 2026-12-06 (user): the same soft INNER glow (white since 2026-12-07, user: "me gusta mas el blanco") as the home module cards, on hover and while selected. */
 .tool-card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;
-  box-shadow:inset 0 0 26px 2px rgba(255,255,255,.30),inset 0 0 6px rgba(255,255,255,.26);opacity:0;transition:opacity .25s ease-out}
-.tool-card:hover::before,.tool-card:focus-within::before{opacity:1}
-.tool-card:hover,.tool-card:focus-within{border-color:color-mix(in srgb,#ffffff 55%,var(--line-2));box-shadow:0 0 0 1px color-mix(in srgb,#ffffff 55%,var(--line-2))}
+  box-shadow:inset 0 0 26px 2px color-mix(in srgb,#9ccc2c 18%,transparent),inset 0 0 6px color-mix(in srgb,#9ccc2c 14%,transparent);opacity:0;transition:opacity .25s ease-out}
+
+
 .info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .row{display:flex;align-items:center;gap:10px;font:600 11px var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 .row .n{color:var(--fg)}
