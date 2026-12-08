@@ -38,7 +38,10 @@
   document.head.appendChild(css);
 
   const box = document.createElement("div");
-  box.className = "kf-lang";
+  box.className = "kf-lang notranslate";
+  // 2026-12-08 (user: after Chrome's automatic "translate to Spanish", the menu showed "Español" twice): the browser
+  // translator rewrote the language NAMES too ("English" -> "Español"/"Inglés"). Language names are never translated.
+  box.setAttribute("translate", "no");
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "kf-lang-btn";
