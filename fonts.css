@@ -135,20 +135,16 @@ footer .ft-social svg .dot{fill:currentColor;stroke:none}
 html:has(link[rel=alternate][hreflang]) header.nav:not(.kf-ready) .wrap{opacity:0;animation:kfNavIn .2s ease-out 1.5s forwards}
 header.nav.kf-ready .wrap{opacity:1;transition:opacity .2s ease-out}
 @keyframes kfNavIn{to{opacity:1}}
-/* 2026-12-08 (user: "la parte superior debe de estar centrada"): on wide screens the section links sit in the CENTER of the bar;
-   language + trial stay right. Narrower: the old layout (links pushed right) so nothing overlaps. */
-@media (min-width:1200px){
-  header.nav .wrap{position:relative}
-  header.nav .nav-links{position:absolute;left:50%;transform:translateX(-50%);margin-left:0}
-  header.nav .kf-lang,header.nav .nav-links+.btn{margin-left:auto}
+/* 2026-12-08 (user, with a reference site): the top bar is CENTERED on every page. From 901 px (above the phone menu) the WHOLE row
+   (links + language + trial) sits together in the middle; the breadcrumb (Modules / X / tool) is gone there ("ya no va"; the phone keeps
+   its short module name). Links + language in pure white and bigger ("el texto es pequeño"). First try had only the links centered with
+   language + trial pushed right: he saw a huge gap and asked for everything together. */
+@media (min-width:901px){
+  header.nav .crumb{display:none!important}
+  header.nav .wrap{justify-content:center}
+  header.nav .nav-links,header.nav .kf-lang{margin-left:0}
+  header.nav .nav-links a{font-size:16px}
+  header.nav .kf-lang-btn{font-size:14px;height:38px}
+  header.nav .wrap>.btn{font-size:16px}
 }
-/* 2026-12-08 (user): the top links in PURE white (they were the muted grey). */
-header.nav .nav-links a:not(.on){color:#fff}
-/* 2026-12-08 (user: "todo el listado a la izquierda de donde estamos ya no va"): no breadcrumb in the top bar on
-   computer / tablet (from 901 px). The phone (<=900) keeps its short module name next to the menu button. */
-@media (min-width:901px){header.nav .crumb{display:none!important}}
-/* 2026-12-08 (user: "centrado en todas las paginas"): between the phone menu (<=900) and 1199 px the centered links would hit
-   the language + trial on the right, so there the WHOLE row (links + language + trial) is centered instead. */
-@media (min-width:901px) and (width<1200px){header.nav .wrap{justify-content:center}header.nav .nav-links,header.nav .kf-lang{margin-left:0}}
-/* the language button in the same pure white as the links (it was the muted grey) */
-header.nav .kf-lang-btn{color:#fff}
+header.nav .nav-links a:not(.on),header.nav .kf-lang-btn{color:#fff}
