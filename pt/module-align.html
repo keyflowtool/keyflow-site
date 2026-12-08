@@ -202,11 +202,11 @@ section{scroll-margin-top:80px}
 .prev-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:0}
 /* 2026-12-06 (user: posters drew top to bottom while downloading): each poster stays hidden until it is fully
    loaded and decoded, then shows whole at once, no fade. fetchpriority=high asks for them first. */
-html.posters-ok .prev-poster.ok{opacity:1}
-/* 2026-12-07 (user): the WHOLE tool card (not only its image) fades in quickly, ONE BY ONE left to right, once every poster is ready;
-   no empty boxes before. Delay per card set by the kfPoster script (DOMContentLoaded). */
-html.kf-wait:not(.posters-ok) .tool-card{opacity:0}
-html.posters-ok .tool-card{animation:kfCardIn .22s ease-out both}
+.prev-poster.ok{opacity:1}
+/* 2026-12-07 (user): the WHOLE tool card (not only its image) fades in quickly, ONE BY ONE left to right, each as soon as its poster is ready (kfPoster);
+   no empty boxes before. */
+html.kf-wait .tool-card:not(.kf-in){opacity:0}
+.tool-card.kf-in{animation:kfCardIn .22s ease-out both}
 @keyframes kfCardIn{from{opacity:0}to{opacity:1}}
 /* 2026-12-07 (user, Chrome: posters still came one by one): at rest the clip layer is hidden over a card poster; it painted its own copy of the poster as soon as each one arrived, over the group wait. It shows only while playing (hover). */
 .card:not(.media-on) .prev-poster ~ .prev-media{opacity:0}
@@ -367,7 +367,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 </style>
-<script>/* 2026-12-06 (user): the tool posters appear ALL TOGETHER, not one by one as each arrives. Each poster marks itself ready when decoded (or removed on error); when every poster of the page is ready, html gets "posters-ok". Safety: after 2.5 s the ready ones show anyway. */window.kfPoster=function(){if(document.readyState==="loading")return;var p=document.querySelectorAll(".prev-poster");for(var i=0;i<p.length;i++){if(!p[i].classList.contains("ok"))return}document.documentElement.classList.add("posters-ok")};document.documentElement.classList.add("kf-wait");document.addEventListener("DOMContentLoaded",function(){var q=document.querySelectorAll(".tool-card");for(var j=0;j<q.length;j++)q[j].style.animationDelay=Math.min(j*70,1000)+"ms";kfPoster();setTimeout(function(){document.documentElement.classList.add("posters-ok")},2500)});</script>
+<script>/* 2026-12-07 (user: "~1 s with nothing on screen"): each tool card fades in AS SOON AS its own poster is decoded, always in grid order (left to right, 70 ms apart): card N waits for card N-1. Before, every card waited for the slowest poster. Safety: at 1.5 s the rest show anyway. */window.kfPoster=function(){if(document.readyState==="loading")return;var c=document.querySelectorAll(".tool-card"),now=performance.now();for(var i=0;i<c.length;i++){var e=c[i];if(e.kfIn)continue;var p=e.querySelector(".prev-poster");if(p&&!p.classList.contains("ok")&&now<1500)return;var at=Math.max(now,(window.kfLast||0)+70);window.kfLast=at;e.kfIn=1;(function(e,d){setTimeout(function(){e.classList.add("kf-in")},d)})(e,at-now)}};document.documentElement.classList.add("kf-wait");document.addEventListener("DOMContentLoaded",function(){kfPoster();setTimeout(kfPoster,1550)});</script>
 </head>
 <body>
 <header class="nav">
@@ -538,7 +538,12 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
         pp.after(vid); } else prev.prepend(vid);
     };
     // 2026-10-23 RULE: a card with a real clip (data-v) shows its FIRST FRAME at rest, under the title.
-    if (el.dataset.v && !reduced()) {
+    // 2026-12-07 (user: "~1 s with nothing on screen"): a card with its poster in the page needs no clip at rest. Its clip is
+    // asked only after the page has loaded, so the 13+ clips no longer take bandwidth from the posters at first.
+    if (el.dataset.v && !reduced() && prev.querySelector(".prev-poster")) {
+      const later = () => setTimeout(() => { if (!vid) crear("metadata"); }, 300);
+      if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
+    } else if (el.dataset.v && !reduced()) {
       crear("metadata");
       // 2026-10-31 (user: "could be faster"): the poster is the same first frame, ready at once. No poster: wait for the clip.
       const sinPoster = () => {
