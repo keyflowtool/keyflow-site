@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KeyFlow – Las herramientas del animador para Autodesk Maya</title>
 <meta name="description" content="KeyFlow — +86 herramientas de animación para Autodesk Maya, en una barra que armas tú mismo.">
-<link rel="stylesheet" href="../fonts.css?v=1b1b8e46">
+<link rel="stylesheet" href="../fonts.css?v=f8abea58">
 <script src="../smooth-scroll.js?v=43386a2a" defer></script>
 <script src="../mobile-nav.js?v=a57ad6d0" defer></script>
 <script src="../lang.js?v=e310a26a" defer></script>
@@ -220,12 +220,12 @@ section{scroll-margin-top:80px}
 .card.text-front.has-frame .prev::after{opacity:1;transition:none}
 /* 2026-12-06 (user): home module title CENTERED on the image; on hover it fades out over 0.67 s (1 s = 60 frames, then he asked ~1.5x faster)
    and fades back in the same way when the cursor leaves. */
-.card.text-front .prev .big{margin:auto 0;text-align:center;transition:opacity .67s ease-in-out}
+.card.text-front .prev .big{margin:auto 0;text-align:center;transition:opacity .45s ease-in-out}
 .card.text-front:hover .prev .big{opacity:0}
 /* 2026-12-06 (user): the shade goes and comes back with the title, same 0.67 s. The transition is switched on two frames
    AFTER the poster shows (.shade-ready), so the shade appears at once on load and fades from the very first hover. */
 .card.text-front:hover .prev::after{opacity:0}
-.card.text-front.shade-ready .prev::after,.card.text-front.has-frame.shade-ready .prev::after{transition:opacity .67s ease-in-out}
+.card.text-front.shade-ready .prev::after,.card.text-front.has-frame.shade-ready .prev::after{transition:opacity .45s ease-in-out}
 .card.media-on .hint{opacity:0}
 .hint{position:absolute;right:14px;bottom:12px;font:700 10px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.5);transition:opacity .2s}
 .card:hover .hint{opacity:0}

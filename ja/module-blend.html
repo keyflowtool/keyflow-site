@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blend モジュール – Autodesk Maya 用 KeyFlow</title>
 <meta name="description" content="Autodesk Maya 用の12のドラッグスライダー：Tweener、Blend to Neighbors、Ease In | Out、Noise Wave など。Graph Editor に触れずにブレイクダウンとポーズのブレンド。">
-<link rel="stylesheet" href="../fonts.css?v=1b1b8e46">
+<link rel="stylesheet" href="../fonts.css?v=f8abea58">
 <script src="../smooth-scroll.js?v=43386a2a" defer></script>
 <script src="../mobile-nav.js?v=a57ad6d0" defer></script>
 <script src="../lang.js?v=e310a26a" defer></script>
@@ -205,8 +205,8 @@ html.kf-wait .tool-card:not(.kf-in){opacity:0}
 /* 2026-12-07 (user, Chrome: posters still came one by one): at rest the clip layer is hidden over a card poster; it painted its own copy of the poster as soon as each one arrived, over the group wait. It shows only while playing (hover). */
 .card:not(.media-on) .prev-poster ~ .prev-media{opacity:0}
 .card.has-frame .prev::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62) 100%);transition:opacity .67s ease-in-out}
-.card.has-frame .prev .big{position:relative;z-index:2;transition:opacity .67s ease-in-out}
+  background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62) 100%);transition:opacity .45s ease-in-out}
+.card.has-frame .prev .big{position:relative;z-index:2;transition:opacity .45s ease-in-out}
 .card.has-frame:hover .prev .big,.card.has-frame:hover .prev::after{opacity:0}
 /* 2026-12-06 (user): title and shade fade together in 0.67 s, like the home. The title stays at the bottom left
    (centered was tried the same day; he asked to put it back where it was). */
