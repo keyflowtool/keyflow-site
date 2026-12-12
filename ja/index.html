@@ -404,6 +404,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 </style>
 
+<script id="kf-clips">window.KF_CLIPS_M={"align":[["20261121",["al"]],["20261122",["ao","ao-2"]],["20261122",["mm"]]],"blend":[["20261021",["tw"]],["20261021",["ws"]],["20261021b",["sr","sr-2"]],["20261022",["pp","pp-2"]],["20261022",["ea","ea-2"]],["20261023",["bn","bn-2"]],["20261023b",["bd","bd-2"]],["20261023",["bf","bf-2"]],["20261023",["be","be-2"]],["20261023",["bi","bi-2"]],["20261023",["fk"]],["20261023",["nw"]],["20261101",["spb"]]],"camera":[["20261122b",["fc"]],["20261123b",["pb"]],["20261123",["gv"]],["20261122",["pz"]],["20261119",["msk","msk-2"]]],"copy":[["20261115",["ca","ca-2","ca-3","ca-4","ca-5"]],["20261118b",["cp","cp-2"]],["20261119",["cky"]]],"hotkeys":[],"keys":[["20261119",["ck","ck-2","ck-3"]],["20261027",["bk","bk-2","bk-3"]],["20261026",["ra","ra-2"]],["20261026",["ssk"]],["20261026",["rsc","rsc-2"]],["20261027",["sbk"]],["20261027",["ef"]],["20261027",["fg"]],["20261027",["nu"]],["20261027",["nus"]],["20261028",["mk"]],["20261028",["ai"]],["20261028",["skt","skt-2"]],["20261028",["kc"]],["20261029",["sgo"]],["20261030",["mal","mal-2"]]],"mirror":[["20261102",["mp"]],["20261103",["ma"]]],"reset":[["20261104",["rs"]],["20261104",["rsp"]],["20261104",["rsr"]],["20261104",["rss"]]],"scale":[["20261024",["sd","sd-2"]],["20261025",["sa","sa-2"]],["20261026",["snl","snl-2"]],["20261026",["snr","snr-2"]],["20261026",["sf","sf-2"]],["20261026",["cn","cn-2","cn-3","cn-4"]]],"select":[["20261104b",["sc","sc-2"]],["20261104",["so"]],["20261105c",["ss","ss-2","ss-3"]],["20261108c",["vs","vs-2"]],["20261110",["ts"]],["20261110",["sha"]],["20261113",["sk"]],["20261114",["gf","gf-2"]],["20261114",["sel"]]],"temp":[["20261124",["tp"]],["20261205",["mpv","mpv-2"]],["20261124",["tik","tik-2"]],["20261111",["gr"]],["20261130",["ikfk"]]],"timing":[["20261031",["to"]],["20261031",["tos"]],["20261031b",["go","go-2"]],["20261031",["ot"]],["20261101c",["ft","ft-2"]],["20261101",["dy"]],["20261101",["stm"]]],"trail":[["20261109",["mt","mt-2","mt-3"]],["20261109",["os","os-2"]],["20261111c",["la","la-2","la-3"]],["20261114",["ae","ae-2"]],["20261126b",["sme","sme-2"]],["20261129",["gp"]]],"xform":[["20261120",["xfcr","xfcr-2"]],["20261120",["xfcw"]],["20261120",["xf"]],["20261121",["wl"]]]}</script>
 <header class="nav">
   <div class="wrap">
     <nav class="nav-links" aria-label="セクション">
@@ -762,7 +763,13 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
           <p>${m.desc}</p>
           <div class="tools">${m.tools.map(x => `<span>${x}</span>`).join("")}</div>
         </div>`;
-      attachClip(el, m.clip || `../media/${m.title.toLowerCase()}.mp4`, !!m.clip);  // m.clip = a tool clip used as the cover (test)
+      // 2026-12-12 (user: "random ... para no aburrir al usuario"): the cover is a random tool of the module, then a random
+      // clip of that tool (pools in window.KF_CLIPS_M, written in the head by Webpage/random_clips.py); same one all the visit.
+      if (m.pick === undefined) { const L = (window.KF_CLIPS_M || {})[m.title.toLowerCase()];
+        if (L && L.length) { const t = L[Math.floor(Math.random() * L.length)], c = t[1][Math.floor(Math.random() * t[1].length)];
+          m.pick = `../media/tools/${c}.mp4?v=${t[0]}`; } else m.pick = null; }
+      const cover = m.pick || m.clip;
+      attachClip(el, cover || `../media/${m.title.toLowerCase()}.mp4`, !!cover);  // m.clip = a tool clip used as the cover (test)
       el.addEventListener("click", e => {
         if (e.target.closest("a")) return;
         const chip = e.target.closest(".tools span");

@@ -368,6 +368,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 </style>
 <script>/* 2026-12-07 (user: "~1 s with nothing on screen"): each tool card fades in AS SOON AS its own poster is decoded, always in grid order (left to right, 70 ms apart): card N waits for card N-1. Before, every card waited for the slowest poster. Safety: at 1.5 s the rest show anyway. */window.kfPoster=function(){if(document.readyState==="loading")return;var c=document.querySelectorAll(".tool-card"),now=performance.now();for(var i=0;i<c.length;i++){var e=c[i];if(e.kfIn)continue;var p=e.querySelector(".prev-poster");if(p&&!p.classList.contains("ok")&&now<1500)return;var at=Math.max(now,(window.kfLast||0)+70);window.kfLast=at;e.kfIn=1;(function(e,d){setTimeout(function(){e.classList.add("kf-in")},d)})(e,at-now)}};document.documentElement.classList.add("kf-wait");document.addEventListener("DOMContentLoaded",function(){kfPoster();setTimeout(kfPoster,1550)});</script>
+<script id="kf-clips">window.KF_CLIPS_T={"sc":["sc","sc-2"],"ss":["ss","ss-2","ss-3"],"vs":["vs","vs-2"],"gf":["gf","gf-2"]}</script>
 <style>:root{--display:"Fredoka","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;--body:"Figtree","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}body{line-break:strict}</style>
 </head>
 <body>
@@ -587,6 +588,15 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
     if (r.done) setTimeout(() => el.classList.add("has-frame"), Math.max(0, r.at - performance.now()));  // late clip
     else tryRows();
   };
+  // 2026-12-12 (user: "random ... para no aburrir al usuario"): a tool with 2+ clips shows a random one each visit
+  // (pools in window.KF_CLIPS_T, written in the head by Webpage/random_clips.py). Its poster follows the chosen clip.
+  document.querySelectorAll(".tool-card[data-v]").forEach(el => {
+    const l = (window.KF_CLIPS_T || {})[el.id]; if (!l || l.length < 2) return;
+    const c = l[Math.floor(Math.random() * l.length)]; if (c === (el.dataset.clip || el.id)) return;
+    el.dataset.clip = c;
+    const p = el.querySelector(".prev-poster");
+    if (p) { p.classList.remove("ok"); p.src = p.getAttribute("src").replace(/posters\/[^\/?]+\.webp/, "posters/" + c + ".webp"); }
+  });
   // Hover clip on each tool card: media/tools/<code>.mp4. Missing file = card keeps its normal look.
   document.querySelectorAll(".tool-card").forEach(el => {
     const prev = el.querySelector(".prev"); let vid = null;
