@@ -160,7 +160,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <h1>What's new in <span>KeyFlow</span></h1>
       <p>Updates are free, and each one installs on top of the version you have.</p>
       <div class="head-row">
-        <a class="pill cur" id="latest-pill" href="#v1.7.8">Latest: 1.7.8</a>
+        <a class="pill cur" id="latest-pill" href="#v1.7.11">Latest: 1.7.11</a>
       </div>
     </div>
   </section>
@@ -199,6 +199,17 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   addEventListener("pageshow", e => { if (e.persisted) { kfMoved = false; toTop(); } });
   // n = new, i = improved, f = fixed
   const R = [
+    { v:"1.7.11", d:"2026-12-13", t:"Temp Pivot: several Aims at once", big:true, c:[
+      ["n","<b>Temp Pivot:</b> aim several controls at once (tails, ears, chains), with a list of your Aims."],
+      ["n","<b>Smart Bake</b> in Temp Pivot: keys only where there was animation."],
+      ["n","<b>Composition Guides:</b> new Field Guide, choose how many fields."],
+      ["i","Temp Pivot: pick the Helper, Aim and Pole colors."],
+      ["i","Motion Trail is cleaner on 2s and stays inside the playback range."],
+      ["i","Composition Guides: clearer Reset icon."]]},
+    { v:"1.7.10", d:"2026-12-12", t:"New tool: Composition Guides", big:true, c:[
+      ["n","<b>Composition Guides.</b> Thirds, golden spiral, diagonals and more over the camera view."],
+      ["n","<b>Temp Controls: Child Control.</b> Move it to a prop's tip and pivot from there."],
+      ["i","<b>Temp Controls: Pivot Back.</b> The pivot goes back to the rig control, with no jump."]]},
     { v:"1.7.8", d:"2026-12-05", t:"New tool: Master Pivot", big:true, c:[
       ["n","<b>Master Pivot.</b> Turn the whole character around any control or vertex, and rework its root, master or COG on any frame. Your keys are not touched."],
       ["i","Uninstalling KeyFlow no longer removes your license."]]},
