@@ -5,7 +5,7 @@
 <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Temp Controls – Autodesk Maya 用 KeyFlow</title>
-<meta name="description" content="Temp Controls、Autodesk Maya 用 KeyFlow のツール：一時コントローラ（World、Parent、Aim）でアニメート。">
+<meta name="description" content="Temp Controls、Autodesk Maya 用 KeyFlow のツール：ワールド、任意のオブジェクト、カメラに追従する一時コントローラでアニメート。">
 <link rel="stylesheet" href="../fonts.css?v=50161587">
 <script src="../smooth-scroll.js?v=43386a2a" defer></script>
 <script src="../mobile-nav.js?v=a57ad6d0" defer></script>
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeyFlow">
 <meta property="og:title" content="Temp Controls – Autodesk Maya 用 KeyFlow">
-<meta property="og:description" content="Temp Controls、Autodesk Maya 用 KeyFlow のツール：一時コントローラ（World、Parent、Aim）でアニメート。">
+<meta property="og:description" content="Temp Controls、Autodesk Maya 用 KeyFlow のツール：ワールド、任意のオブジェクト、カメラに追従する一時コントローラでアニメート。">
 <meta property="og:url" content="https://keyflowtool.com/ja/tool-tc.html">
 <meta property="og:image" content="https://keyflowtool.com/og-image-ja.jpg?v=20261214">
 <meta property="og:image:width" content="1200">
@@ -320,6 +320,20 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .thero .lede{margin:20px 0 0;color:var(--fg);max-width:32em}
 /* Text starts at the same height on every tool page (centering made it move with the lede's length). */
 @media (min-width:861px){.thero.has-clip .wrap{align-items:start}.thero.has-clip .wrap>div:first-child{padding-top:clamp(32px,7vw,96px)}}
+.prose .opt{display:block;padding-left:1.2em}
+.prose .opt b{color:var(--lime)}
+/* 2026-12-15 (user): one section per option, each with its own clip; a row without a clip yet shows only its text. */
+.sp-list{display:grid;gap:clamp(28px,4vw,48px)}
+.sp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);align-items:center}
+.sp.no-clip{grid-template-columns:minmax(0,1fr)}
+.sp h3{font:700 clamp(22px,2.4vw,30px)/1.05 var(--display);color:var(--lime);margin:0 0 10px}
+.sp p{margin:0 0 12px;color:#d6dacf;font-size:16.5px;max-width:34em}
+.sp-how{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:6px}
+.sp-how li{counter-increment:s;color:var(--muted);font-size:14.5px}
+.sp-how li::before{content:counter(s);display:inline-block;min-width:1.6em;font:700 12px var(--mono);color:var(--orange)}
+.sp-clip{position:relative;aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
+.sp-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}}
 .tclip{position:relative;aspect-ratio:16/11;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
 .tclip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tsec{padding-block:clamp(32px,4vw,56px);border-bottom:1px solid var(--line)}
@@ -385,10 +399,10 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <div>
         <div class="row"><span class="cat">Temp</span></div>
         <h1>Temp Controls</h1>
-        <p class="lede">一時コントローラ（World、Parent、Aim）でアニメート。</p>
+        <p class="lede">ワールド、任意のオブジェクト、カメラに追従する一時コントローラでアニメート。</p>
       </div>
       <div class="tclip" id="tclip">
-        <video id="tclip-video" data-src="../media/tools/tc.mp4" muted loop playsinline preload="metadata" aria-label="Temp Controls の使用例"></video>
+        <video id="tclip-video" data-src="../media/tools/tc.mp4?v=20261215" poster="../media/tools/posters/tc.webp?v=20261215" muted loop playsinline preload="metadata" aria-label="Temp Controls の使用例"></video>
         <div class="tclip-dots" id="tclip-dots" hidden></div>
       </div>
     </div>
@@ -399,7 +413,65 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <h2>できること</h2>
       <div class="prose">
 <p>ワールド、オブジェクト、カメラ空間の一時コントローラでアニメートし、結果をリグへベイク。オブジェクトに追従、ツールをターゲットに向ける、または何も変えずに削除。</p>
+<p><b>Position と Orientation:</b> 一時コントロールが何に追従するかを、移動と回転で別々に選べます。中央のロックで両方を同時に切り替えます。<br>
+<b>Animatable:</b> オンでは現在のフレームでジャンプなしに切り替わり、オフではショット全体に適用されます。</p>
 <p><b>用途：</b> 小道具をつかんで渡す手、持った道具、FK 上での IK 的な操作。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tsec" id="spaces">
+    <div class="wrap">
+      <h2>オプションごとに</h2>
+      <div class="sp-list">
+        <div class="sp" id="sp-world">
+          <div class="sp-txt">
+            <h3>World</h3>
+            <p>ワールド空間で自由に動きます。通常の IK と同じで、体に引っ張られません。</p>
+            <ol class="sp-how"><li>リストで Temp Control を選ぶ</li><li>両方の列を World に</li><li>アニメートする</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-world.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: World"></video></div>
+        </div>
+        <div class="sp" id="sp-relative">
+          <div class="sp-txt">
+            <h3>Relative</h3>
+            <p>選んだ任意のオブジェクトと、現在のポーズから一緒に動き、一緒に回転します。</p>
+            <ol class="sp-how"><li>リストで Temp Control を選ぶ</li><li>オブジェクト（ボールなど）を選ぶ</li><li>Relative</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative"></video></div>
+        </div>
+        <div class="sp" id="sp-object">
+          <div class="sp-txt">
+            <h3>Object</h3>
+            <p>Follows のオブジェクトに追従します。初期設定はリグのコントロールです。</p>
+            <ol class="sp-how"><li>オブジェクトを選ぶ</li><li>Follows 欄をクリック</li><li>Object</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-object.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Object"></video></div>
+        </div>
+        <div class="sp" id="sp-camera">
+          <div class="sp-txt">
+            <h3>Camera</h3>
+            <p>ショットのカメラに追従します。Keys を Pinned にすると、画面内で静止します。</p>
+            <ol class="sp-how"><li>ショットのカメラのビューをクリック</li><li>Camera</li><li>Keys: Pinned</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-camera.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Camera"></video></div>
+        </div>
+        <div class="sp" id="sp-child">
+          <div class="sp-txt">
+            <h3>Child</h3>
+            <p>リグのコントロールが自身のキーで動くのに合わせて追従します。Temp Control を小道具の先端に移すと、そこで一緒に動きます。</p>
+            <ol class="sp-how"><li>Child Control で作成</li><li>小道具の先端に移す</li><li>リグのコントロールをアニメートする</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-child.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Child"></video></div>
+        </div>
+        <div class="sp" id="sp-grab">
+          <div class="sp-txt">
+            <h3>Grab / Release</h3>
+            <p>ジャンプなしで、しばらくの間オブジェクトに追従します。Grab のフレームから Release のフレームまで。</p>
+            <ol class="sp-how"><li>フレーム 10：カップを選んで Grab</li><li>フレーム 40：Release</li><li>Bake</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-grab.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Grab / Release"></video></div>
+        </div>
       </div>
     </div>
   </section>
@@ -536,6 +608,26 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     else el.addEventListener("load", ok);
     el.addEventListener("error", () => el.remove());
     el.src = el.dataset.src;
+  });
+})();
+</script>
+<script>
+/* 2026-12-15: option clips (media/tools/tc-<option>.mp4). Loaded when near the screen, played while visible, poster =
+   posters/<clip>.webp if there is one. A clip that does not exist yet removes its frame: the row keeps only its text. */
+(() => {
+  const rows = document.querySelectorAll(".sp");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector("video"); if (!v) return;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  rows.forEach(r => {
+    const v = r.querySelector("video");
+    const gone = () => { r.querySelector(".sp-clip").remove(); r.classList.add("no-clip"); io.unobserve(r); };
+    v.addEventListener("error", gone);
+    fetch(v.dataset.src, { method: "HEAD" }).then(x => { if (!x.ok) return gone();
+      const ps = v.dataset.src.replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
+      const im = new Image(); im.onload = () => { v.poster = ps; }; im.src = ps;
+      io.observe(r); }).catch(gone);
   });
 })();
 </script>

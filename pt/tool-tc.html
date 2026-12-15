@@ -5,7 +5,7 @@
 <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Temp Controls – KeyFlow para Autodesk Maya</title>
-<meta name="description" content="Temp Controls, uma ferramenta do KeyFlow para Autodesk Maya: Anime através de controles temporários: World, Parent ou Aim.">
+<meta name="description" content="Temp Controls, uma ferramenta do KeyFlow para Autodesk Maya: Anime através de controles temporários que seguem o mundo, qualquer objeto ou a câmera.">
 <link rel="stylesheet" href="../fonts.css?v=50161587">
 <script src="../smooth-scroll.js?v=43386a2a" defer></script>
 <script src="../mobile-nav.js?v=a57ad6d0" defer></script>
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeyFlow">
 <meta property="og:title" content="Temp Controls – KeyFlow para Autodesk Maya">
-<meta property="og:description" content="Temp Controls, uma ferramenta do KeyFlow para Autodesk Maya: Anime através de controles temporários: World, Parent ou Aim.">
+<meta property="og:description" content="Temp Controls, uma ferramenta do KeyFlow para Autodesk Maya: Anime através de controles temporários que seguem o mundo, qualquer objeto ou a câmera.">
 <meta property="og:url" content="https://keyflowtool.com/pt/tool-tc.html">
 <meta property="og:image" content="https://keyflowtool.com/og-image-pt.jpg?v=20261214">
 <meta property="og:image:width" content="1200">
@@ -320,6 +320,20 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .thero .lede{margin:20px 0 0;color:var(--fg);max-width:32em}
 /* Text starts at the same height on every tool page (centering made it move with the lede's length). */
 @media (min-width:861px){.thero.has-clip .wrap{align-items:start}.thero.has-clip .wrap>div:first-child{padding-top:clamp(32px,7vw,96px)}}
+.prose .opt{display:block;padding-left:1.2em}
+.prose .opt b{color:var(--lime)}
+/* 2026-12-15 (user): one section per option, each with its own clip; a row without a clip yet shows only its text. */
+.sp-list{display:grid;gap:clamp(28px,4vw,48px)}
+.sp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);align-items:center}
+.sp.no-clip{grid-template-columns:minmax(0,1fr)}
+.sp h3{font:700 clamp(22px,2.4vw,30px)/1.05 var(--display);color:var(--lime);margin:0 0 10px}
+.sp p{margin:0 0 12px;color:#d6dacf;font-size:16.5px;max-width:34em}
+.sp-how{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:6px}
+.sp-how li{counter-increment:s;color:var(--muted);font-size:14.5px}
+.sp-how li::before{content:counter(s);display:inline-block;min-width:1.6em;font:700 12px var(--mono);color:var(--orange)}
+.sp-clip{position:relative;aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
+.sp-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}}
 .tclip{position:relative;aspect-ratio:16/11;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
 .tclip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tsec{padding-block:clamp(32px,4vw,56px);border-bottom:1px solid var(--line)}
@@ -384,10 +398,10 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <div>
         <div class="row"><span class="cat">Temp</span></div>
         <h1>Temp Controls</h1>
-        <p class="lede">Anime através de controles temporários: World, Parent ou Aim.</p>
+        <p class="lede">Anime através de controles temporários que seguem o mundo, qualquer objeto ou a câmera.</p>
       </div>
       <div class="tclip" id="tclip">
-        <video id="tclip-video" data-src="../media/tools/tc.mp4" muted loop playsinline preload="metadata" aria-label="Temp Controls em ação"></video>
+        <video id="tclip-video" data-src="../media/tools/tc.mp4?v=20261215" poster="../media/tools/posters/tc.webp?v=20261215" muted loop playsinline preload="metadata" aria-label="Temp Controls em ação"></video>
         <div class="tclip-dots" id="tclip-dots" hidden></div>
       </div>
     </div>
@@ -398,7 +412,65 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <h2>O que faz</h2>
       <div class="prose">
 <p>Anime através de controles temporários, no espaço do mundo, do objeto ou da câmera, e depois faça bake do resultado no rig. Siga objetos, aponte ferramentas para alvos, ou apague sem mudanças.</p>
+<p><b>Position e Orientation:</b> o que o controle temporário segue, escolhido separadamente para o movimento e a rotação. O cadeado do meio muda os dois juntos.<br>
+<b>Animatable:</b> ligado, a mudança acontece no frame atual sem salto; desligado, vale para o plano inteiro.</p>
 <p><b>Ideal para:</b> mãos que pegam e passam objetos, ferramentas seguradas, controle tipo IK sobre FK.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tsec" id="spaces">
+    <div class="wrap">
+      <h2>Opção por opção</h2>
+      <div class="sp-list">
+        <div class="sp" id="sp-world">
+          <div class="sp-txt">
+            <h3>World</h3>
+            <p>Livre no mundo, como um IK normal: o corpo não o arrasta mais.</p>
+            <ol class="sp-how"><li>Escolha o Temp Control na lista</li><li>World nas duas colunas</li><li>Anime-o</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-world.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: World"></video></div>
+        </div>
+        <div class="sp" id="sp-relative">
+          <div class="sp-txt">
+            <h3>Relative</h3>
+            <p>Viaja com qualquer objeto que você escolher, a partir da pose atual: move-se e gira com ele.</p>
+            <ol class="sp-how"><li>Escolha o Temp Control na lista</li><li>Selecione o objeto, como a bola</li><li>Relative</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative"></video></div>
+        </div>
+        <div class="sp" id="sp-object">
+          <div class="sp-txt">
+            <h3>Object</h3>
+            <p>Segue o objeto em Follows, por padrão o controle do rig.</p>
+            <ol class="sp-how"><li>Selecione um objeto</li><li>Clique no campo Follows</li><li>Object</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-object.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Object"></video></div>
+        </div>
+        <div class="sp" id="sp-camera">
+          <div class="sp-txt">
+            <h3>Camera</h3>
+            <p>Segue a câmera do plano. Com Keys em Pinned, fica parado no plano.</p>
+            <ol class="sp-how"><li>Clique na vista da câmera do plano</li><li>Camera</li><li>Keys: Pinned</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-camera.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Camera"></video></div>
+        </div>
+        <div class="sp" id="sp-child">
+          <div class="sp-txt">
+            <h3>Child</h3>
+            <p>Segue o controle do rig enquanto ele se move com suas próprias chaves. Leve o Temp Control à ponta de um objeto e ele viaja ali.</p>
+            <ol class="sp-how"><li>Crie com Child Control</li><li>Leve-o à ponta do objeto</li><li>Anime o controle do rig</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-child.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Child"></video></div>
+        </div>
+        <div class="sp" id="sp-grab">
+          <div class="sp-txt">
+            <h3>Grab / Release</h3>
+            <p>Segue um objeto por um tempo, sem saltos: do frame do Grab até o do Release.</p>
+            <ol class="sp-how"><li>Frame 10: selecione a xícara, Grab</li><li>Frame 40: Release</li><li>Bake</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="../media/tools/tc-grab.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Grab / Release"></video></div>
+        </div>
       </div>
     </div>
   </section>
@@ -535,6 +607,26 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     else el.addEventListener("load", ok);
     el.addEventListener("error", () => el.remove());
     el.src = el.dataset.src;
+  });
+})();
+</script>
+<script>
+/* 2026-12-15: option clips (media/tools/tc-<option>.mp4). Loaded when near the screen, played while visible, poster =
+   posters/<clip>.webp if there is one. A clip that does not exist yet removes its frame: the row keeps only its text. */
+(() => {
+  const rows = document.querySelectorAll(".sp");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector("video"); if (!v) return;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "200px 0px" });
+  rows.forEach(r => {
+    const v = r.querySelector("video");
+    const gone = () => { r.querySelector(".sp-clip").remove(); r.classList.add("no-clip"); io.unobserve(r); };
+    v.addEventListener("error", gone);
+    fetch(v.dataset.src, { method: "HEAD" }).then(x => { if (!x.ok) return gone();
+      const ps = v.dataset.src.replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
+      const im = new Image(); im.onload = () => { v.poster = ps; }; im.src = ps;
+      io.observe(r); }).catch(gone);
   });
 })();
 </script>
