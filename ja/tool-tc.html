@@ -332,7 +332,11 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .sp-how li{counter-increment:s;color:var(--muted);font-size:14.5px}
 .sp-how li::before{content:counter(s);display:inline-block;min-width:1.6em;font:700 12px var(--mono);color:var(--orange)}
 .sp-clip{position:relative;aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
-.sp-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease-out}
+.sp-clip.on video{opacity:1}
+.sp{transition:opacity .6s ease-out,transform .6s ease-out}
+.sp.pre{opacity:0;transform:translateY(14px)}
+@media (prefers-reduced-motion:reduce){.sp,.sp-clip video{transition:none}.sp.pre{opacity:1;transform:none}}
 @media (max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}}
 .tclip{position:relative;aspect-ratio:16/11;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
 .tclip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -620,13 +624,19 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     const v = e.target.querySelector("video"); if (!v) return;
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: "200px 0px" });
+  // 2026-12-15 (user: "que se desplieguen suave, no a saltos"): each row fades up as it comes on screen, and its clip
+  // fades in once its first frame (poster or video) is ready, never popping in.
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("pre"); rv.unobserve(e.target); } }), { threshold: 0.12 });
+  rows.forEach(r => { if (r.getBoundingClientRect().top > innerHeight) { r.style.transition = "none"; r.classList.add("pre"); r.offsetWidth; r.style.transition = ""; rv.observe(r); } });
   rows.forEach(r => {
     const v = r.querySelector("video");
+    const on = () => r.querySelector(".sp-clip")?.classList.add("on");
+    v.addEventListener("loadeddata", on);
     const gone = () => { r.querySelector(".sp-clip").remove(); r.classList.add("no-clip"); io.unobserve(r); };
     v.addEventListener("error", gone);
     fetch(v.dataset.src, { method: "HEAD" }).then(x => { if (!x.ok) return gone();
       const ps = v.dataset.src.replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
-      const im = new Image(); im.onload = () => { v.poster = ps; }; im.src = ps;
+      const im = new Image(); im.onload = () => { v.poster = ps; on(); }; im.src = ps;
       io.observe(r); }).catch(gone);
   });
 })();
