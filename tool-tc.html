@@ -338,6 +338,44 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .sp.pre{opacity:0;transform:translateY(14px)}
 @media (prefers-reduced-motion:reduce){.sp,.sp-clip video{transition:none}.sp.pre{opacity:1;transform:none}}
 @media (max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}}
+.sp-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(24px,3vw,36px)}
+.sp-index a{font:600 13px var(--mono);color:var(--fg);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;background:var(--panel)}
+.sp-index a:hover{border-color:var(--lime);color:var(--lime)}
+.sp-tag{display:inline-block;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.sp .sp-good{font-size:14.5px;color:var(--muted)} .sp .sp-good b{color:var(--fg);margin-right:4px}
+.sp{scroll-margin-top:90px}
+.sp-clip.ph::after{content:"Clip coming soon";position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line-2);border-radius:inherit}
+.ty-list{display:grid;gap:clamp(36px,5vw,56px)}
+.ty{scroll-margin-top:90px}
+.ty-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ty-head svg{width:34px;height:34px;fill:none;stroke:var(--lime);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ex-h{margin:18px 0 12px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.ex{margin:0;display:grid;gap:10px;align-content:start}
+.ex figcaption{font-size:14.5px;color:#d6dacf}
+.ex.no-clip figcaption{border-left:2px solid var(--line-2);padding-left:12px}
+.ty h3{font:700 clamp(22px,2.4vw,30px)/1.05 var(--display);color:var(--lime);margin:0}
+.ty>p{margin:0;color:#d6dacf;font-size:16.5px;max-width:40em}
+.kl{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.kl li{padding-left:14px;border-left:2px solid var(--line-2)} .kl b{color:var(--lime);margin-right:6px}
+.ys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:1240px){.ys-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.ys-grid{grid-template-columns:minmax(0,1fr)}}
+.ys{border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);padding:16px 18px}
+.ys b{display:block;font:700 17px/1.15 var(--display);color:var(--lime);margin-bottom:6px}
+.ys p{margin:0;color:#d6dacf;font-size:14.5px}
+.pick-lede{margin:0 0 16px;color:#d6dacf;font-size:16.5px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 clamp(28px,4vw,44px)}
+.pick-col{border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.pick-col h4{margin:0;padding:10px 16px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.pick-col a{display:flex;align-items:center;gap:12px;padding:11px 16px;color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;border-bottom:1px solid var(--line);transition:background .15s,color .15s}
+.pick-col a:last-child{border-bottom:0}
+.pick-col a:hover{background:color-mix(in srgb,var(--lime) 10%,transparent)}
+.pick-col a.on{background:color-mix(in srgb,var(--lime) 18%,transparent);color:var(--lime)}
+.pick-col svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--lime)}
+.pick-col a.on svg{color:var(--lime)}
+@media (max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
+
 .tclip{position:relative;aspect-ratio:16/11;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
 .tclip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tsec{padding-block:clamp(32px,4vw,56px);border-bottom:1px solid var(--line)}
@@ -415,66 +453,121 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     <div class="wrap">
       <h2>What it does</h2>
       <div class="prose">
-<p>Animate through temporary controls, in world, object or camera space, then bake the result back to your rig. Follow objects, aim tools at targets, or delete with no changes.</p>
-<p><b>Position and Orientation:</b> what the temporary control follows, chosen apart for its move and its rotation. The lock in the middle changes both together.<br>
-<b>Animatable:</b> on, the change happens on the current frame with no jump; off, it applies to the whole shot.</p>
+<p>Animate through temporary controls in the space the shot needs, then bake the result back to your rig.</p>
+<p><b>Position and Orientation:</b> each one picks its own space. The lock in the middle changes both together.</p>
 <p><b>Good for:</b> hands grabbing and passing props, held tools, IK-style control over FK.</p>
       </div>
     </div>
   </section>
 
+  <section class="tsec" id="yours">
+    <div class="wrap">
+      <h2>Your keys stay yours</h2>
+      <div class="ys-grid">
+        <div class="ys"><b>Rig keys untouched</b><p>Delete a Temp Control and the rig goes back to its own animation.</p></div>
+        <div class="ys"><b>Exact by default</b><p>The motion stays the same on every frame, not only on keys.</p></div>
+        <div class="ys"><b>Any space, any frame</b><p>Change the space on the current frame, with no jump.</p></div>
+        <div class="ys"><b>Every change listed</b><p>History shows each change on its frame. Remove any of them, with no jump.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tsec" id="setup">
+    <div class="wrap">
+      <h2>Setup and space</h2>
+      <div>
+        <p class="pick-lede">Pick a setup to create, then the space it follows. Open any of them to see it in use.</p>
+        <div class="pick"><div class="pick-col"><h4>Control types</h4><a href="#ty-simple"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Simple Control</span></a><a href="#ty-group"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="9" r="4.5"/><circle cx="12" cy="16" r="4.5"/></svg><span>Group Control</span></a><a href="#ty-aim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="16" r="4"/><path d="M11 13l8-8M15 5h4v4"/></svg><span>Aim Control</span></a><a href="#ty-fk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M6.8 15.7l3.4-2.4M13.8 10.7l3.4-2.4"/></svg><span>FK Chain Control</span></a><a href="#ty-childc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span>Child Control</span></a></div><div class="pick-col"><h4>Available Spaces</h4><a href="#sp-world" data-sp="world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>World Space</span></a><a href="#sp-object" data-sp="object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Object Space</span></a><a href="#sp-relative" data-sp="relative"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Relative Space</span></a><a href="#sp-camera" data-sp="camera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><span>Camera Space</span></a><a href="#sp-child" data-sp="child"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="15" cy="15" r="3"/></svg><span>Child Space</span></a><a href="#sp-grab" data-sp="grab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v6M13 10.5V6a1.5 1.5 0 0 1 3 0v6M16 11.5V9a1.5 1.5 0 0 1 3 0v4a8 8 0 0 1-8 8h-.5A6.5 6.5 0 0 1 5 16.5l-1.6-3a1.4 1.4 0 0 1 2.4-1.4L7 14"/></svg><span>Grab Release Space</span></a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tsec" id="types">
+    <div class="wrap">
+      <h2>Control types</h2>
+      <div class="ty-list"><div class="ty" id="ty-simple"><div class="ty-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><h3>Simple Control</h3></div><p>One Temp Control for each selected rig control.</p><h4 class="ex-h">Examples of use</h4><div class="ex-grid"><figure class="ex"><figcaption>World Space on a foot IK: it stays planted while the body keeps moving.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-simple-1.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Camera Space with Keys on Pinned: the hand stays still in the shot while the camera moves.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-simple-2.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Relative Space for a hand IK on a ball: switch to another object at any frame, with no pops.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-simple-3.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure></div></div><div class="ty" id="ty-group"><div class="ty-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="9" r="4.5"/><circle cx="12" cy="16" r="4.5"/></svg><h3>Group Control</h3></div><p>One handle moves every selected control together; each one keeps its own animation.</p><h4 class="ex-h">Examples of use</h4><div class="ex-grid"><figure class="ex"><figcaption>One handle on the COG and both foot IKs: move and turn the whole animation as one.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-group-1.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>A prop made of several pieces, animated from a single handle.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-group-2.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Center on last selected: the handle sits on a grip, like a cup handle.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-group-3.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Scale the handle to spread the objects apart or bring them closer.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-group-4.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>On both foot IKs: scale the handle to make the stride longer or shorter.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-group-5.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure></div></div><div class="ty" id="ty-aim"><div class="ty-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="16" r="4"/><path d="M11 13l8-8M15 5h4v4"/></svg><h3>Aim Control</h3></div><p>Its orientation follows an aim target and a pole, with no flips, while its position stays free.</p><h4 class="ex-h">Examples of use</h4><div class="ex-grid"><figure class="ex"><figcaption>A head that keeps looking at a target while you animate the target.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-aim-1.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>The pole keeps the up direction steady: no flips when the target passes overhead.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-aim-2.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Pick the axis that points, to match how the control was built.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-aim-3.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure></div></div><div class="ty" id="ty-fk"><div class="ty-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M6.8 15.7l3.4-2.4M13.8 10.7l3.4-2.4"/></svg><h3>FK Chain Control</h3></div><p>On two or more FK controls, root first: a chain where each Temp Control carries the next.</p><h4 class="ex-h">Examples of use</h4><div class="ex-grid"><figure class="ex"><figcaption>A tail or a spine, root first: each Temp Control carries the next one.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-fk-1.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>An FK arm animated from Temp Controls, then baked back to its FK controls.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-fk-2.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Add, remove or reorder links later, without building the chain again.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-fk-3.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure></div></div><div class="ty" id="ty-childc"><div class="ty-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><h3>Child Control</h3></div><p>Born in Child Space in both columns, ready to ride on the rig control.</p><h4 class="ex-h">Examples of use</h4><div class="ex-grid"><figure class="ex"><figcaption>A sword tip: move the Temp Control to the tip and animate the hand.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-childc-1.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>The end of a staff or a held tool rides along with every key of the hand.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-childc-2.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Born ready: no need to pick Child in both columns.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-childc-3.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure><figure class="ex"><figcaption>Add Child on top of it for one more layer of animation.</figcaption><div class="sp-clip ex-clip"><video data-src="media/tools/tc-childc-4.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: example"></video></div></figure></div></div></div>
+    </div>
+  </section>
+
   <section class="tsec" id="spaces">
     <div class="wrap">
-      <h2>Option by option</h2>
-      <div class="sp-list">
+      <h2>Available Spaces</h2>
+      <div>
+        <div class="sp-list">
         <div class="sp" id="sp-world">
           <div class="sp-txt">
-            <h3>World</h3>
+            <span class="sp-tag">Follows · the world</span>
+            <h3>World Space</h3>
             <p>Free in the world, like a normal IK: the body no longer drags it.</p>
+            <p class="sp-good"><b>Good for</b> planted hands and feet, a hand pressed on a wall.</p>
             <ol class="sp-how"><li>Pick the Temp Control in the list</li><li>World in both columns</li><li>Animate it</li></ol>
           </div>
-          <div class="sp-clip"><video data-src="media/tools/tc-world.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: World"></video></div>
-        </div>
-        <div class="sp" id="sp-relative">
-          <div class="sp-txt">
-            <h3>Relative</h3>
-            <p>Glue it to any object, from the current pose. Relative in Position and Orientation: it follows the object's move and every turn.</p>
-            <ol class="sp-how"><li>Pick the Temp Control in the list</li><li>Select the object, like the ball</li><li>Relative in both columns</li></ol>
-          </div>
-          <div class="sp-clip"><video data-src="media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative"></video></div>
+          <div class="sp-clip"><video data-src="media/tools/tc-world.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: World Space"></video></div>
         </div>
         <div class="sp" id="sp-object">
           <div class="sp-txt">
-            <h3>Object</h3>
+            <span class="sp-tag">Follows · the object in Follows</span>
+            <h3>Object Space</h3>
             <p>Follows the object in Follows, the rig control by default.</p>
+            <p class="sp-good"><b>Good for</b> a hand that rides with the chest, a prop that stays with a hip.</p>
             <ol class="sp-how"><li>Select an object</li><li>Click the Follows field</li><li>Object</li></ol>
           </div>
-          <div class="sp-clip"><video data-src="media/tools/tc-object.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Object"></video></div>
+          <div class="sp-clip"><video data-src="media/tools/tc-object.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Object Space"></video></div>
+        </div>
+        <div class="sp" id="sp-relative">
+          <div class="sp-txt">
+            <span class="sp-tag">Follows · the selected object</span>
+            <h3>Relative Space</h3>
+            <p>Glue it to any object, from the current pose. Relative in Position and Orientation: it follows the object's move and every turn.</p>
+            <p class="sp-good"><b>Good for</b> a hand on a ball, a prop held by another character.</p>
+            <ol class="sp-how"><li>Pick the Temp Control in the list</li><li>Select the object, like the ball</li><li>Relative in both columns</li></ol>
+          </div>
+          <div class="sp-clip"><video data-src="media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative Space"></video></div>
         </div>
         <div class="sp" id="sp-camera">
           <div class="sp-txt">
-            <h3>Camera</h3>
+            <span class="sp-tag">Follows · the shot camera</span>
+            <h3>Camera Space</h3>
             <p>Follows the shot camera. With Keys on Pinned, it stays still in the shot.</p>
+            <p class="sp-good"><b>Good for</b> moving cameras, a pose that has to hold its place in frame.</p>
             <ol class="sp-how"><li>Click in the shot camera's view</li><li>Camera</li><li>Keys: Pinned</li></ol>
           </div>
-          <div class="sp-clip"><video data-src="media/tools/tc-camera.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Camera"></video></div>
+          <div class="sp-clip"><video data-src="media/tools/tc-camera.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Camera Space"></video></div>
         </div>
         <div class="sp" id="sp-child">
           <div class="sp-txt">
-            <h3>Child</h3>
+            <span class="sp-tag">Follows · the rig control</span>
+            <h3>Child Space</h3>
             <p>Follows the rig control as it moves with its own keys. Move the Temp Control to a prop's tip and it rides along there.</p>
+            <p class="sp-good"><b>Good for</b> sword tips, the end of a staff, a held tool.</p>
             <ol class="sp-how"><li>Create with Child Control</li><li>Move it to the prop's tip</li><li>Animate the rig control</li></ol>
           </div>
-          <div class="sp-clip"><video data-src="media/tools/tc-child.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Child"></video></div>
+          <div class="sp-clip"><video data-src="media/tools/tc-child.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Child Space"></video></div>
         </div>
         <div class="sp" id="sp-grab">
           <div class="sp-txt">
-            <h3>Grab / Release</h3>
+            <span class="sp-tag">Follows · an object, for a while</span>
+            <h3>Grab Release Space</h3>
             <p>Follows an object for a while, with no jumps: from the Grab frame to the Release frame.</p>
+            <p class="sp-good"><b>Good for</b> picking up a cup and putting it down, passing a prop from hand to hand.</p>
             <ol class="sp-how"><li>Frame 10: select the cup, Grab</li><li>Frame 40: Release</li><li>Bake</li></ol>
           </div>
-          <div class="sp-clip"><video data-src="media/tools/tc-grab.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Grab / Release"></video></div>
+          <div class="sp-clip"><video data-src="media/tools/tc-grab.mp4" muted loop playsinline preload="none" aria-label="Temp Controls: Grab Release Space"></video></div>
         </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tsec" id="switch">
+    <div class="wrap">
+      <h2>Switching spaces</h2>
+      <div class="prose">
+<p><b>Animatable</b> on: the space changes on the current frame, with no jump. Off: it changes for the whole shot.</p>
+<p><b>Keys</b>, for a change over the whole shot:</p>
+<ul class="kl"><li><b>Exact</b> Default. The rig stays where it was on every frame.</li><li><b>Pinned</b> The Temp Control stays still in the new space from the current frame.</li><li><b>On Rig Keys</b> Its curves move to the new space, with keys on the rig control's keys.</li><li><b>Every Frame</b> Its curves move to the new space, with a key on every frame.</li></ul>
+<p><b>Normalize</b> recalculates every animated change after you edit the animation. <b>Pivot Back</b> returns the pivot onto the rig control from the current frame; the rig does not move.</p>
+<p><b>Bake</b> sends the animation back to the rig and removes the Temp Control. <b>Delete</b> removes it without baking: the rig keeps its own animation.</p>
       </div>
     </div>
   </section>
@@ -618,7 +711,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
 /* 2026-12-15: option clips (media/tools/tc-<option>.mp4). Loaded when near the screen, played while visible, poster =
    posters/<clip>.webp if there is one. A clip that does not exist yet removes its frame: the row keeps only its text. */
 (() => {
-  const rows = document.querySelectorAll(".sp");
+  const rows = document.querySelectorAll(".sp, .ex");
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target.querySelector("video"); if (!v) return;
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
@@ -639,6 +732,12 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       io.observe(r); }).catch(gone);
   });
 })();
+</script>
+<script>
+/* proposal: the space row in view lights up in the picker */
+(() => { const links=[...document.querySelectorAll('.pick a[data-sp]')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on',a.dataset.sp===e.target.id.slice(3))); } }),{rootMargin:'-45% 0px -45% 0px'});
+  document.querySelectorAll('#spaces .sp').forEach(r=>io.observe(r)); })();
 </script>
 </body>
 </html>
