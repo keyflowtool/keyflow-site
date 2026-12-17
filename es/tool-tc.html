@@ -341,9 +341,9 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .sp-dots button:hover{background:rgba(255,255,255,.7)}
 .sp-dots button[aria-current="true"]{background:var(--lime);transform:scale(1.15)}
 .sp-dots button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-.sp{transition:opacity .6s ease-out,transform .6s ease-out}
-.sp.pre{opacity:0;transform:translateY(14px)}
-@media (prefers-reduced-motion:reduce){.sp,.sp-clip video{transition:none}.sp.pre{opacity:1;transform:none}}
+.sp{transition:opacity .6s ease-out}  /* 2026-12-17 (user: "aparece con un saltito"): fade only, the 14 px rise looked like a jump */
+.sp.pre{opacity:0}
+@media (prefers-reduced-motion:reduce){.sp,.sp-clip video{transition:none}.sp.pre{opacity:1}}
 @media (max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}}
 .sp-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(24px,3vw,36px)}
 .sp-index a{font:600 13px var(--mono);color:var(--fg);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;background:var(--panel)}
