@@ -335,6 +335,12 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .sp-clip{position:relative;aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
 .sp-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease-out}
 .sp-clip.on video{opacity:1}
+.sp-dots{display:flex;justify-content:center;gap:9px;margin-top:12px}
+.sp-dots[hidden]{display:none}
+.sp-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:background .2s,transform .2s}
+.sp-dots button:hover{background:rgba(255,255,255,.7)}
+.sp-dots button[aria-current="true"]{background:var(--lime);transform:scale(1.15)}
+.sp-dots button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .sp{transition:opacity .6s ease-out,transform .6s ease-out}
 .sp.pre{opacity:0;transform:translateY(14px)}
 @media (prefers-reduced-motion:reduce){.sp,.sp-clip video{transition:none}.sp.pre{opacity:1;transform:none}}
@@ -532,7 +538,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
             <p>Grude-o em qualquer objeto, a partir da pose atual. Relative em Position e Orientation: segue o movimento do objeto e cada giro.</p>
             <p class="sp-good"><b>Bom para</b> uma mão numa bola, um objeto segurado por outro personagem.</p>
           </div>
-          <div class="sp-clip"><video data-src="../media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative Space"></video></div>
+          <div class="sp-media"><div class="sp-clip"><video data-src="../media/tools/tc-relative.mp4?v=20261217" data-more="../media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative Space"></video></div><div class="sp-dots" hidden></div></div>
         </div>
         <div class="sp" id="sp-camera">
           <div class="sp-txt">
@@ -716,8 +722,37 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
    posters/<clip>.webp if there is one. A clip that does not exist yet removes its frame: the row keeps only its text. */
 (() => {
   const rows = document.querySelectorAll(".sp, .ex");
+  // 2026-12-17 (user): a space can show more than one clip (data-more = the next ones, in order), one after another
+  // in the same frame, with a dot per clip under it; a click on a dot jumps to that clip. Two stacked players: the
+  // next clip loads in the hidden one and the switch happens once it plays, with no grey gap (same as the header).
+  const multi = (r, v) => {
+    const list = [v.dataset.src].concat(v.dataset.more.split(" ")), dots = r.querySelector(".sp-dots");
+    const v2 = document.createElement("video");
+    v2.muted = true; v2.playsInline = true; v2.preload = "auto"; v2.setAttribute("aria-hidden", "true"); v2.style.visibility = "hidden";
+    v.after(v2); v.loop = false; v.dataset.i = "0";
+    const vids = [v, v2]; let cur = 0, front = v;
+    const load = (el, i) => { if (el.dataset.i !== String(i)) { el.dataset.i = String(i); el.src = list[i]; } };
+    const mark = i => dots.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+    const show = i => {
+      const b = vids.find(x => x !== front), old = front; let done = false;
+      cur = i; mark(i); load(b, i);
+      const swap = () => { if (done) return; done = true; b.style.visibility = "visible"; old.style.visibility = "hidden"; old.pause(); front = r._front = b; load(old, (i + 1) % list.length); };
+      const go = () => { try { b.currentTime = 0; } catch (e) {} b.addEventListener("playing", swap, { once: true }); b.play().catch(swap); };
+      if (b.readyState >= 2) go(); else b.addEventListener("loadeddata", go, { once: true });
+    };
+    vids.forEach(el => el.addEventListener("ended", () => { if (el === front) show((cur + 1) % list.length); }));
+    load(v2, 1);
+    list.forEach((u, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", "Vídeo " + (i + 1) + " de " + list.length);
+      b.setAttribute("aria-current", i === 0 ? "true" : "false");
+      b.addEventListener("click", () => { if (i !== cur) show(i); });
+      dots.appendChild(b);
+    });
+    dots.hidden = false;
+  };
   const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target.querySelector("video"); if (!v) return;
+    const v = e.target._front || e.target.querySelector("video"); if (!v) return;
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: "200px 0px" });
   // 2026-12-15 (user: "que se desplieguen suave, no a saltos"): each row fades up as it comes on screen, and its clip
@@ -733,6 +768,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     fetch(v.dataset.src, { method: "HEAD" }).then(x => { if (!x.ok) return gone();
       const ps = v.dataset.src.replace(/media\/tools\/([^\/?]+)\.mp4/, "../media/tools/posters/$1.webp");
       const im = new Image(); im.onload = () => { v.poster = ps; on(); }; im.src = ps;
+      if (v.dataset.more) multi(r, v);
       io.observe(r); }).catch(gone);
   });
 })();
