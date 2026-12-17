@@ -343,6 +343,9 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .sp-dots button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .sp{transition:opacity .6s ease-out}  /* 2026-12-17 (user: "aparece con un saltito"): fade only, the 14 px rise looked like a jump */
 .sp.pre{opacity:0}
+/* 2026-12-17 (user: "micro pixeles"): the clip boxes sit on fractional pixels (e.g. x 636.80, w 447.20); a fade promotes
+   the row to its own layer and drops it when it ends, and that repaint can shift it by under a pixel. Keep the layer. */
+.sp,.sp-clip video{will-change:opacity}
 @media (prefers-reduced-motion:reduce){.sp,.sp-clip video{transition:none}.sp.pre{opacity:1}}
 @media (max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}}
 .sp-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(24px,3vw,36px)}
