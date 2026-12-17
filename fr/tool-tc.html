@@ -343,6 +343,10 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .sp-index a:hover{border-color:var(--lime);color:var(--lime)}
 .sp-tag{display:inline-block;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
 .sp .sp-good{font-size:14.5px;color:var(--muted)} .sp .sp-good b{color:var(--fg);margin-right:4px}
+.sp-made{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 12px 6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--muted);font-size:13.5px;text-decoration:none}
+.sp-made:hover{border-color:var(--lime)}
+.sp-made b{color:var(--fg);font-weight:600}
+.sp-made svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--lime);stroke-width:1.8}
 .sp{scroll-margin-top:90px}
 .sp-clip.ph::after{content:"Clip coming soon";position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line-2);border-radius:inherit}
 .ty-list{display:grid;gap:clamp(36px,5vw,56px)}
@@ -455,7 +459,6 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <div class="prose">
 <p>Animez avec des contrôles temporaires dans l'espace dont le plan a besoin, puis bakez le résultat sur votre rig.</p>
 <p><b>Position et Orientation:</b> chacun choisit son propre espace. Le cadenas du milieu change les deux ensemble.</p>
-<p><b>Idéal pour :</b> mains qui saisissent et passent des objets, outils tenus, contrôle façon IK sur du FK.</p>
       </div>
     </div>
   </section>
@@ -521,6 +524,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
             <p>Collez-le à n'importe quel objet, à partir de la pose actuelle. Relative dans Position et Orientation : il suit le déplacement de l'objet et chaque rotation.</p>
             <p class="sp-good"><b>Idéal pour</b> une main sur un ballon, un accessoire tenu par un autre personnage.</p>
             <ol class="sp-how"><li>Choisissez le Temp Control dans la liste</li><li>Sélectionnez l'objet, comme le ballon</li><li>Relative dans les deux colonnes</li></ol>
+            <a class="sp-made" href="#ty-simple"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Dans la vidéo : <b>Simple Control</b></span></a>
           </div>
           <div class="sp-clip"><video data-src="../media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative Space"></video></div>
         </div>
