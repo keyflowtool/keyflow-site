@@ -787,7 +787,12 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target._front || e.target.querySelector("video"); if (!v) return;
     const all = e.target.querySelectorAll(".sp-clip video");
-    if (e.isIntersecting) { all.forEach(kfResume); if (!v.getAttribute("src")) v.src = v.dataset.resume || v.dataset.src; v.play().catch(() => {}); }
+    if (e.isIntersecting) {
+      kfResume(v); if (!v.getAttribute("src")) v.src = v.dataset.resume || v.dataset.src; v.play().catch(() => {});
+      // the hidden next clip (rows with several clips) waits until the one on screen can play: they do not split the bandwidth
+      const rest = () => all.forEach(x => { if (x !== v) kfResume(x); });
+      if (v.readyState >= 4) rest(); else v.addEventListener("canplaythrough", rest, { once: true });
+    }
     else { all.forEach(x => { x.pause(); kfAbort(x); }); }
   }), { rootMargin: "0px" });
   // 2026-12-15 (user: "que se desplieguen suave, no a saltos"): each row fades up as it comes on screen, and its clip
