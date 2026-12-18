@@ -652,6 +652,10 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
   // with a dot per clip at the bottom; a click on a dot jumps to that clip. One clip = plain loop, no dots.
   // Two stacked players (2026-10-25): the next clip loads in the hidden one and the switch happens only once it
   // is playing, so there is never a grey gap between clips.
+  // 2026-12-18: drop / resume a clip's download (see the space rows below). A clip whose file is all in memory is kept.
+  window.kfFull = x => { const b = x.buffered; return !!(x.duration && b.length && b.end(b.length - 1) >= x.duration - 0.2); };
+  window.kfAbort = x => { const u = x.getAttribute("src"); if (!u || kfFull(x)) return; x.dataset.resume = u; x.removeAttribute("src"); x.load(); };
+  window.kfResume = x => { if (!x.getAttribute("src") && x.dataset.resume && x.dataset.i !== undefined) x.src = x.dataset.resume; };
   const v = document.getElementById("tclip-video");
   const noClip = () => { document.getElementById("tclip").remove(); document.querySelector(".thero").classList.remove("has-clip"); };
   if (v && !reduced) {
@@ -662,7 +666,13 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     const dots = document.getElementById("tclip-dots");
     const mark = i => dots.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
     const back = () => vids.find(x => x !== front);
-    const load = (el, i) => { if (el.dataset.i !== String(i)) { el.dataset.i = String(i); el.src = list[i]; } };
+    const load = (el, i) => { if (el.dataset.i !== String(i) || !el.getAttribute("src")) { el.dataset.i = String(i); el.src = list[i]; } };
+    // 2026-12-18: the header clip stops (and drops a half-done download) while it is off screen, so it does not take
+    // the bandwidth of the clips further down; it resumes when the header is back on screen.
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { vids.forEach(kfResume); front.play().catch(() => {}); }
+      else vids.forEach(x => { x.pause(); kfAbort(x); });
+    })).observe(document.getElementById("tclip"));
     const show = i => {
       const b = back();
       if (!b) return;
@@ -749,7 +759,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     v2.muted = true; v2.playsInline = true; v2.preload = "auto"; v2.setAttribute("aria-hidden", "true"); v2.style.visibility = "hidden";
     v.after(v2); v.loop = false; v.dataset.i = "0";
     const vids = [v, v2]; let cur = 0, front = v;
-    const load = (el, i) => { if (el.dataset.i !== String(i)) { el.dataset.i = String(i); el.src = list[i]; } };
+    const load = (el, i) => { if (el.dataset.i !== String(i) || !el.getAttribute("src")) { el.dataset.i = String(i); el.src = list[i]; } };
     const mark = i => { dots.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
       r.querySelectorAll(".tclip-credit[data-clip]").forEach(c => { c.style.visibility = c.dataset.clip === String(i) ? "" : "hidden"; }); };  // a credit marked data-clip="n" shows only with clip n
     const show = i => {
@@ -760,7 +770,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       if (b.readyState >= 2) go(); else b.addEventListener("loadeddata", go, { once: true });
     };
     vids.forEach(el => el.addEventListener("ended", () => { if (el === front) show((cur + 1) % list.length); }));
-    load(v2, 1);
+    v2.dataset.i = "1"; v2.dataset.resume = list[1];   // 2026-12-18: loads only once its row is on screen (see io)
     list.forEach((u, i) => {
       const b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-label", "動画 " + (i + 1) + " / " + list.length);
@@ -770,10 +780,16 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     });
     dots.hidden = false;
   };
+  // 2026-12-18 (user: "the clips take ~5 s to start, I see the poster and wait"): GitHub Pages sends ~0.6 MB/s to his
+  // PC (another CDN: 3.9 MB/s) and the clips downloaded one after another, rows already scrolled past included. Now only
+  // the clips on screen download: a clip that leaves the screen half-loaded drops its download (poster stays) and
+  // resumes when it comes back. Fully loaded clips are kept.
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target._front || e.target.querySelector("video"); if (!v) return;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-  }), { rootMargin: "200px 0px" });
+    const all = e.target.querySelectorAll(".sp-clip video");
+    if (e.isIntersecting) { all.forEach(kfResume); if (!v.getAttribute("src")) v.src = v.dataset.resume || v.dataset.src; v.play().catch(() => {}); }
+    else { all.forEach(x => { x.pause(); kfAbort(x); }); }
+  }), { rootMargin: "0px" });
   // 2026-12-15 (user: "que se desplieguen suave, no a saltos"): each row fades up as it comes on screen, and its clip
   // fades in once its first frame (poster or video) is ready, never popping in.
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("pre"); rv.unobserve(e.target); } }), { threshold: 0.12 });
