@@ -520,7 +520,16 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     };
     const onEnd = el => () => { if (el === front && list.length > 1) show((cur + 1) % list.length); };
     v.addEventListener("loadeddata", () => { started = true; v.play().catch(() => {}); }, { once: true });
-    v.addEventListener("error", () => { if (!started) noClip(); });
+    // 2026-12-17 (user saw an empty header on a page whose clip exists): one failed load (network, decoder) used to
+    // remove the frame. Now the frame goes only if the server says the clip is missing (404); otherwise it retries
+    // once and the poster stays.
+    v.addEventListener("error", () => {
+      if (started) return;
+      fetch(first, { method: "HEAD", cache: "no-store" }).then(r => {
+        if (!r.ok) return noClip();
+        if (!v.dataset.retry) { v.dataset.retry = "1"; v.src = first + (first.includes("?") ? "&" : "?") + "retry=1"; }
+      }).catch(() => {});
+    });
     v.addEventListener("ended", onEnd(v));
     v.dataset.i = "0";
     v.style.zIndex = "1";

@@ -395,7 +395,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
         <video id="tclip-video" data-src="../media/tools/ss.mp4?v=20261105c" poster="../media/tools/posters/ss.webp?v=20261105c" muted loop playsinline preload="metadata" aria-label="Select Sets の使用例"></video>
         <div class="tclip-dots" id="tclip-dots" hidden></div>
       </div>
-      <p class="tclip-credit">Muddy のリグ： <a href="https://thomaswiegand.gumroad.com/l/muddy" target="_blank" rel="noopener">Thomas Wiegand</a> · Mannequin のリグ： <a href="https://animatorsjourney.gumroad.com/l/lnugxj" target="_blank" rel="noopener">Animators Journey</a></p>
+      <p class="tclip-credit">Muddy リグ： <a href="https://thomaswiegand.gumroad.com/l/muddy" target="_blank" rel="noopener">Thomas Wiegand</a> · Mannequin のリグ： <a href="https://animatorsjourney.gumroad.com/l/lnugxj" target="_blank" rel="noopener">Animators Journey</a></p>
       </div>
     </div>
   </section>
@@ -507,7 +507,16 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     };
     const onEnd = el => () => { if (el === front && list.length > 1) show((cur + 1) % list.length); };
     v.addEventListener("loadeddata", () => { started = true; v.play().catch(() => {}); }, { once: true });
-    v.addEventListener("error", () => { if (!started) noClip(); });
+    // 2026-12-17 (user saw an empty header on a page whose clip exists): one failed load (network, decoder) used to
+    // remove the frame. Now the frame goes only if the server says the clip is missing (404); otherwise it retries
+    // once and the poster stays.
+    v.addEventListener("error", () => {
+      if (started) return;
+      fetch(first, { method: "HEAD", cache: "no-store" }).then(r => {
+        if (!r.ok) return noClip();
+        if (!v.dataset.retry) { v.dataset.retry = "1"; v.src = first + (first.includes("?") ? "&" : "?") + "retry=1"; }
+      }).catch(() => {});
+    });
     v.addEventListener("ended", onEnd(v));
     v.dataset.i = "0";
     v.style.zIndex = "1";

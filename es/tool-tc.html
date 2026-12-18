@@ -337,6 +337,11 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .sp-clip.on video{opacity:1}
 .sp-dots{display:flex;justify-content:center;gap:9px;margin-top:12px}
 .sp-dots[hidden]{display:none}
+.tclip-credit{margin:8px 2px 0;text-align:right;font:500 12px/1.4 var(--body);color:var(--muted)}
+.tclip-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.tclip-credit a:hover{color:var(--fg)}
+/* inside a space row `.sp p` (16.5px, light) would win: same look as the credit on every other tool page */
+.sp .tclip-credit{margin:8px 2px 0;max-width:none;text-align:right;font:500 12px/1.4 var(--body);color:var(--muted)}
 .sp-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:background .2s,transform .2s}
 .sp-dots button:hover{background:rgba(255,255,255,.7)}
 .sp-dots button[aria-current="true"]{background:var(--lime);transform:scale(1.15)}
@@ -525,7 +530,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
             <p>Libre en el mundo, como un IK normal: el cuerpo ya no lo arrastra. Un Simple Control en World Space también limpia ruidos no deseados, como temblores y saltos de rodilla.</p>
             <p class="sp-good"><b>Sirve para</b> manos y pies plantados, una mano apoyada en una pared.</p>
           </div>
-          <div class="sp-media"><div class="sp-clip"><video data-src="../media/tools/tc-world.mp4?v=20261217" muted loop playsinline preload="none" aria-label="Temp Controls: World Space"></video></div><div class="sp-dots" hidden></div></div>
+          <div class="sp-media"><div class="sp-clip"><video data-src="../media/tools/tc-world.mp4?v=20261217" muted loop playsinline preload="none" aria-label="Temp Controls: World Space"></video></div><div class="sp-dots" hidden></div><p class="tclip-credit">Animación: <a href="https://www.linkedin.com/in/julieth-garz%C3%B3n/" target="_blank" rel="noopener">Julieth Garzón</a></p></div>
         </div>
         <div class="sp" id="sp-object">
           <div class="sp-txt">
@@ -533,7 +538,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
             <p>Sigue al objeto de Follows, por defecto el control del rig. Object en Position, World en Orientation: la cabeza y los brazos FK viajan con el rig y mantienen su propia dirección.</p>
             <p class="sp-good"><b>Sirve para</b> una cabeza que sigue mirando al frente mientras el cuerpo gira, brazos FK que mantienen su dirección.</p>
           </div>
-          <div class="sp-media"><div class="sp-clip"><video data-src="../media/tools/tc-object.mp4?v=20261217" muted loop playsinline preload="none" aria-label="Temp Controls: Object Space"></video></div><div class="sp-dots" hidden></div></div>
+          <div class="sp-media"><div class="sp-clip"><video data-src="../media/tools/tc-object.mp4?v=20261217" muted loop playsinline preload="none" aria-label="Temp Controls: Object Space"></video></div><div class="sp-dots" hidden></div><p class="tclip-credit">Rig de Muddy: <a href="https://thomaswiegand.gumroad.com/l/muddy" target="_blank" rel="noopener">Thomas Wiegand</a></p></div>
         </div>
         <div class="sp" id="sp-relative">
           <div class="sp-txt">
@@ -541,7 +546,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
             <p>Pégalo a cualquier objeto, desde la pose actual. Relative en Position y Orientation: sigue el movimiento del objeto y cada giro.</p>
             <p class="sp-good"><b>Sirve para</b> una mano sobre una pelota, un objeto que sostiene otro personaje.</p>
           </div>
-          <div class="sp-media"><div class="sp-clip"><video data-src="../media/tools/tc-relative.mp4?v=20261217" data-more="../media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative Space"></video></div><div class="sp-dots" hidden></div></div>
+          <div class="sp-media"><div class="sp-clip"><video data-src="../media/tools/tc-relative.mp4?v=20261217" data-more="../media/tools/tc.mp4?v=20261215" muted loop playsinline preload="none" aria-label="Temp Controls: Relative Space"></video></div><div class="sp-dots" hidden></div><p class="tclip-credit" data-clip="0">Rig: <a href="https://ramonarango.gumroad.com/" target="_blank" rel="noopener">Ramon Arango</a></p></div>
         </div>
         <div class="sp" id="sp-camera">
           <div class="sp-txt">
@@ -680,7 +685,16 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     };
     const onEnd = el => () => { if (el === front && list.length > 1) show((cur + 1) % list.length); };
     v.addEventListener("loadeddata", () => { started = true; v.play().catch(() => {}); }, { once: true });
-    v.addEventListener("error", () => { if (!started) noClip(); });
+    // 2026-12-17 (user saw an empty header on a page whose clip exists): one failed load (network, decoder) used to
+    // remove the frame. Now the frame goes only if the server says the clip is missing (404); otherwise it retries
+    // once and the poster stays.
+    v.addEventListener("error", () => {
+      if (started) return;
+      fetch(first, { method: "HEAD", cache: "no-store" }).then(r => {
+        if (!r.ok) return noClip();
+        if (!v.dataset.retry) { v.dataset.retry = "1"; v.src = first + (first.includes("?") ? "&" : "?") + "retry=1"; }
+      }).catch(() => {});
+    });
     v.addEventListener("ended", onEnd(v));
     v.dataset.i = "0";
     v.style.zIndex = "1";
@@ -735,7 +749,8 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     v.after(v2); v.loop = false; v.dataset.i = "0";
     const vids = [v, v2]; let cur = 0, front = v;
     const load = (el, i) => { if (el.dataset.i !== String(i)) { el.dataset.i = String(i); el.src = list[i]; } };
-    const mark = i => dots.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+    const mark = i => { dots.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+      r.querySelectorAll(".tclip-credit[data-clip]").forEach(c => { c.style.visibility = c.dataset.clip === String(i) ? "" : "hidden"; }); };  // a credit marked data-clip="n" shows only with clip n
     const show = i => {
       const b = vids.find(x => x !== front), old = front; let done = false;
       cur = i; mark(i); load(b, i);
