@@ -466,7 +466,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
         <p class="lede">Animate through temporary controls that follow the world, any object or the camera.</p>
       </div>
       <div class="tclip" id="tclip">
-        <video id="tclip-video" data-src="media/tools/tc.mp4?v=20261218" poster="media/tools/posters/tc.webp?v=20261218" muted loop playsinline preload="metadata" aria-label="Temp Controls in action"></video>
+        <video id="tclip-video" data-src="media/tools/tc.mp4?v=20261218" poster="media/tools/posters/tc.webp?v=20261218" muted loop playsinline preload="metadata" data-more="" aria-label="Temp Controls in action"></video>
         <div class="tclip-dots" id="tclip-dots" hidden></div>
       </div>
     </div>
@@ -709,8 +709,12 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     v.dataset.i = "0";
     v.style.zIndex = "1";
     v.src = first;
-    const extra = [2, 3, 4].map(n => path.replace(/\.mp4$/, "-" + n + ".mp4") + (q ? "?" + q : ""));
-    Promise.all(extra.map(u => fetch(u, { method: "HEAD" }).then(r => r.ok ? u : null).catch(() => null))).then(found => {
+    // 2026-12-18 (user: no requests for files that do not exist): data-more on the video lists the extra clips, space
+    // separated ("" = none), and nothing is asked of the server; without data-more it still probes -2 / -3 / -4.
+    const given = v.dataset.more;
+    const extra = given !== undefined ? given.split(" ").filter(Boolean) : [2, 3, 4].map(n => path.replace(/\.mp4$/, "-" + n + ".mp4") + (q ? "?" + q : ""));
+    const probe = given !== undefined ? Promise.resolve(extra) : Promise.all(extra.map(u => fetch(u, { method: "HEAD" }).then(r => r.ok ? u : null).catch(() => null)));
+    probe.then(found => {
       found.forEach(u => { if (u) list.push(u); });
       if (list.length < 2) return;
       v.loop = false;
@@ -736,6 +740,7 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
   const gal = document.getElementById("gallery"), sec = document.getElementById("gallery-sec");
   let shown = 0;
   gal.querySelectorAll("[data-src]").forEach(el => {
+    if (!el.dataset.src.includes("?v=")) { el.remove(); return; }   // not published yet (same rule as the space rows below)
     const ok = () => { el.hidden = false; shown++; sec.hidden = false; };
     if (el.tagName === "VIDEO") { if (reduced) { el.remove(); return; } el.addEventListener("loadeddata", () => { ok(); el.play().catch(() => {}); }); }
     else el.addEventListener("load", ok);
@@ -804,6 +809,10 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     v.addEventListener("loadeddata", on);
     const gone = () => { r.querySelector(".sp-clip").remove(); r.classList.add("no-clip"); io.unobserve(r); };
     v.addEventListener("error", gone);
+    // 2026-12-18 (user: no requests for files that do not exist): a clip is published by giving its data-src a ?v=DATE.
+    // Without ?v= it is not there yet: the frame goes at once and nothing is asked of the server (it used to ask for ~25
+    // missing files on every visit: the example clips, Grab Release, the gallery). To publish one, add ?v= to its data-src.
+    if (!v.dataset.src.includes("?v=")) return gone();
     fetch(v.dataset.src, { method: "HEAD" }).then(x => { if (!x.ok) return gone();
       const ps = v.dataset.src.replace(/media\/tools\/([^\/?]+)\.mp4/, "media/tools/posters/$1.webp");
       const im = new Image(); im.onload = () => { v.poster = ps; on(); }; im.src = ps;
