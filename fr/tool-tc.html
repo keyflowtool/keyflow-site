@@ -411,7 +411,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 #setup .pick-col a,#setup .pick-col a:last-child{padding:9px 14px;gap:9px;font-size:14px;border-bottom:1px solid var(--line)}
 #setup .pick-col a:nth-of-type(odd){border-right:1px solid var(--line)}
 #setup .pick-col svg{width:18px;height:18px}
-@media (max-width:640px){#setup .pick-col a{padding:9px 10px;font-size:13.5px;white-space:normal}}
+@media (max-width:640px){#setup .pick-col a,#setup .pick-col a:last-child{padding:9px 10px;font-size:13.5px;white-space:normal}}
 
 .tclip{position:relative;aspect-ratio:16/11;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
 .tclip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -523,7 +523,6 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     <div class="wrap">
       <h2>Type et espace</h2>
       <div>
-        <p class="pick-lede">Choisissez le type de contrôle à créer, puis l'espace qu'il suit. Ouvrez-en un pour le voir en action.</p>
         <div class="pick"><div class="pick-col"><h4>Types de contrôle</h4><a href="#ty-simple"><span>Simple Control</span></a><a href="#ty-group"><span>Group Control</span></a><a href="#ty-aim"><span>Aim Control</span></a><a href="#ty-fk"><span>FK Chain Control</span></a><a href="#ty-childc"><span>Child Control</span></a></div><div class="pick-col"><h4>Espaces disponibles</h4><a href="#sp-world" data-sp="world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>World Space</span></a><a href="#sp-object" data-sp="object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Object Space</span></a><a href="#sp-relative" data-sp="relative"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Relative Space</span></a><a href="#sp-camera" data-sp="camera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><span>Camera Space</span></a><a href="#sp-child" data-sp="child"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="15" cy="15" r="3"/></svg><span>Child Space</span></a><a href="#sp-grab" data-sp="grab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v6M13 10.5V6a1.5 1.5 0 0 1 3 0v6M16 11.5V9a1.5 1.5 0 0 1 3 0v4a8 8 0 0 1-8 8h-.5A6.5 6.5 0 0 1 5 16.5l-1.6-3a1.4 1.4 0 0 1 2.4-1.4L7 14"/></svg><span>Grab Release Space</span></a></div></div>
       </div>
     </div>
