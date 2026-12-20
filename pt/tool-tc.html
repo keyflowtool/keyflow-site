@@ -839,10 +839,6 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
 })();
 </script>
 <script>
-/* proposal: the space row in view lights up in the picker */
-(() => { const links=[...document.querySelectorAll('.pick a[data-sp]')];
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on',a.dataset.sp===e.target.id.slice(3))); } }),{rootMargin:'-45% 0px -45% 0px'});
-  document.querySelectorAll('#spaces .sp').forEach(r=>io.observe(r)); })();
 </script>
 </body>
 </html>
