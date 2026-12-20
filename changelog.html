@@ -160,7 +160,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <h1>What's new in <span>KeyFlow</span></h1>
       <p>Updates are free, and each one installs on top of the version you have.</p>
       <div class="head-row">
-        <a class="pill cur" id="latest-pill" href="#v1.7.12">Latest: 1.7.12</a>
+        <a class="pill cur" id="latest-pill" href="#v1.7.13">Latest: 1.7.13</a>
       </div>
     </div>
   </section>
@@ -199,6 +199,10 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   addEventListener("pageshow", e => { if (e.persisted) { kfMoved = false; toTop(); } });
   // n = new, i = improved, f = fixed
   const R = [
+    { v:"1.7.13", d:"2026-12-20", t:"Temp Controls update", c:[
+      ["i","<b>Temp Controls:</b> Orient and spaces (World / Object / Child / Camera) now apply to all selected Temp Controls at once."],
+      ["i","<b>Temp Controls:</b> changing space with Every Frame is up to 5x faster, with no viewport flicker."],
+      ["f","Little fixes."] ] },
     { v:"1.7.12", d:"2026-12-19", t:"New tool: Composition Guides", big:true, c:[
       ["i","<b>Temp Controls:</b> every temporary control was rewritten, so they are easier to use."],
       ["f","Minor fixes overall."],
