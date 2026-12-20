@@ -401,6 +401,17 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .pick-col svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--lime)}
 .pick-col a.on svg{color:var(--lime)}
 @media (max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
+/* 2026-12-20 (user: "mucho aire vacio... B, pero el titulo centrado" = the card headers): Setup and space - each list split in
+   two inner columns so the block is half as tall; CONTROL TYPES / AVAILABLE SPACES centered. */
+#setup .pick{margin-bottom:0;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+#setup .pick-col a{white-space:nowrap}
+@media (max-width:1000px){#setup .pick{grid-template-columns:minmax(0,1fr)}}
+#setup .pick-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}
+#setup .pick-col h4{grid-column:1/-1;text-align:center}
+#setup .pick-col a,#setup .pick-col a:last-child{padding:9px 14px;gap:9px;font-size:14px;border-bottom:1px solid var(--line)}
+#setup .pick-col a:nth-of-type(odd){border-right:1px solid var(--line)}
+#setup .pick-col svg{width:18px;height:18px}
+@media (max-width:640px){#setup .pick-col a{padding:9px 10px;font-size:13.5px;white-space:normal}}
 
 .tclip{position:relative;aspect-ratio:16/11;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);background:var(--panel-2)}
 .tclip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
