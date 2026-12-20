@@ -10,6 +10,9 @@
 <script src="../smooth-scroll.js?v=43386a2a" defer></script>
 <script src="../mobile-nav.js?v=a57ad6d0" defer></script>
 <script src="../lang.js?v=17b48ba2" defer></script>
+<script src="../fx.js?v=a971e6d4" defer></script>
+<script>/* 2026-12-20: hide the FAQ list until fx.js cascades it in (no flash); back on its own after 2.5 s if fx.js never runs */if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("fx-pre"); setTimeout(() => document.documentElement.classList.remove("fx-pre"), 2500); }</script>
+<style>.fx-pre .faq .qa{opacity:0}</style>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">

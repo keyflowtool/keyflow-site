@@ -1,5 +1,5 @@
 /* 2026-12-19 (user: "si", after the home): the home's animated gradient background + scroll reveal, for the
-   module and tool pages. One file so all 102 pages stay the same.
+   module and tool pages, the FAQ and the changelog (2026-12-20). One file so all those pages stay the same.
    - Background: lime on the left, orange on the right, two layers drifting slowly (same as index.html).
    - Reveal: blocks BELOW the first screen fade up as they enter (70 ms apart). What is on screen at load is left
      alone, so nothing that was visible flashes, and the module pages keep their poster-ordered card fade-in.
@@ -24,19 +24,21 @@ main,footer{position:relative;z-index:1}
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   const bg = document.createElement("div"); bg.className = "fx-bg"; bg.setAttribute("aria-hidden", "true");
   document.body.prepend(bg);
-  if (reduced || !("IntersectionObserver" in window)) return;
+  if (reduced || !("IntersectionObserver" in window)) { document.documentElement.classList.remove("fx-pre"); return; }
 
   const SEL = [
     ".tool-card", ".pager", ".sib",                                  // module pages + tool pages footer
     ".tsec .wrap > h2", ".tsec .prose", ".tsec .lede", ".keys-tiles > *", ".gallery",
-    ".sp", ".ty", ".ys", ".pick"                                      // Temp Controls page
+    ".sp", ".ty", ".ys", ".pick",                                     // Temp Controls page
+    ".faq .qa", ".rel"                                                // FAQ questions + changelog versions (2026-12-20)
   ].join(",");
+  const ALWAYS = ".faq .qa";
   const io = new IntersectionObserver(es => {
     es.filter(e => e.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
       .forEach((e, i) => {
         const el = e.target; io.unobserve(el);
-        el.style.setProperty("--d", Math.min(i, 8) * 70 + "ms");
+        el.style.setProperty("--d", Math.min(i, el.matches(ALWAYS) ? 12 : 8) * 70 + "ms");
         el.classList.add("in");
         el.addEventListener("animationend", ev => {
           if (ev.animationName !== "fxIn") return;
@@ -47,7 +49,9 @@ main,footer{position:relative;z-index:1}
   }, { rootMargin: "0px 0px -8% 0px" });
   const fold = innerHeight;
   document.querySelectorAll(SEL).forEach(el => {
-    if (el.getBoundingClientRect().top < fold) return;   // on screen at load: leave it as it is
+    // on screen at load: leave it as it is, except ALWAYS (the FAQ list cascades in on load too, 2026-12-20 user)
+    if (el.getBoundingClientRect().top < fold && !el.matches(ALWAYS)) return;
     el.classList.add("rv"); io.observe(el);
   });
+  document.documentElement.classList.remove("fx-pre");   // the page's own pre-hide (faq.html head) hands over to .rv
 })();
