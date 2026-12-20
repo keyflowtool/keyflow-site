@@ -150,10 +150,13 @@ a.tip:hover{border-color:var(--lime);background:var(--panel-2)}
 .tip .meta b{color:var(--lime);font-weight:700}
 
 /* stats strip */
-.stats{border-block:1px solid var(--line);margin-bottom:clamp(28px,3.5vw,44px);background:var(--panel)}
+.stats{margin-bottom:clamp(28px,3.5vw,44px)}
+/* 2026-12-20 (user: "este sector que abarca toda la pantalla acotarlo como el modulo que esta debajo, bordes redondeados"):
+   the numbers band is now a rounded box the width of the module index, same border, fill and shadow. */
+.stats-row{border:1px solid #333a32;border-radius:14px;overflow:hidden;background:#191c19;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px -30px rgba(0,0,0,.9)}
 .stats-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.stats-row div{padding-block:26px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding-left:20px}
-.stats-row div:first-child{border-left:0;padding-left:0}
+.stats-row div{padding-block:26px;display:flex;flex-direction:column;gap:6px;border-left:1px solid #2c322b;padding-left:clamp(16px,2vw,24px)}
+.stats-row div:first-child{border-left:0}
 .stats-row b{font:600 clamp(36px,4.4vw,56px)/1 var(--display);color:var(--lime);font-variant-numeric:tabular-nums}
 .stats-row b .plus{font-size:.62em;vertical-align:.32em;margin-right:2px}
 /* TOOLS starts under the 8, not under the small "+": an invisible "+" of the same size goes in front of it. */
@@ -162,7 +165,7 @@ a.tip:hover{border-color:var(--lime);background:var(--panel-2)}
 .stats-row span{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:760px){
   .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats-row div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .stats-row div{border-left:0;padding-left:20px;border-top:1px solid #2c322b}
   .stats-row div:nth-child(-n+2){border-top:0}
   .stats-row div:last-child{grid-column:1/-1}
 }
@@ -455,13 +458,13 @@ main,footer{position:relative;z-index:1}
   </section>
 
   <section class="stats" aria-label="数字で見る KeyFlow">
-    <div class="wrap stats-row">
+    <div class="wrap"><div class="stats-row">
       <div class="has-plus"><b translate="no"><small class="plus">+</small>87</b><span>ツール</span></div>
       <div><b translate="no">14</b><span>モジュール</span></div>
       <div><b translate="no">3</b><span>対応 Maya バージョン</span></div>
       <div><b translate="no">2</b><span>ライセンスあたりのアクティベーション</span></div>
       <div><b class="o" translate="no">$79</b><span>買い切り · ずっとあなたのもの</span></div>
-    </div>
+    </div></div>
   </section>
 
   <section class="sec" id="modules" style="padding-top:0">
