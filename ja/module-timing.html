@@ -628,7 +628,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   });  // A tool card opens that tool's own page (the demo link keeps going to YouTube).
   document.querySelectorAll(".tool-card").forEach(el => {
     el.tabIndex = 0;
-    const go = () => { location.href = `../tool-${el.id}.html`; };
+    const go = () => { location.href = `tool-${el.id}.html`; };
     el.addEventListener("click", e => { if (!e.target.closest("a")) go(); });
     el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); go(); } });
   });

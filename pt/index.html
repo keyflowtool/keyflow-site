@@ -667,7 +667,7 @@ main,footer{position:relative;z-index:1}
   modules.forEach(m => {
     const n = m.tools.length;
     const a = document.createElement("a");
-    a.className = "mi-cell"; a.href = `../module-${m.title.toLowerCase()}.html`;
+    a.className = "mi-cell"; a.href = `module-${m.title.toLowerCase()}.html`;
     a.setAttribute("aria-label", `${m.title}, ${n} ${n === 1 ? "ferramenta" : "ferramentas"}`);
     a.innerHTML = `<svg class="mi-ico" viewBox="0 0 24 24" aria-hidden="true">${MI[m.title] || ""}</svg><span class="mi-name">${m.title}</span>`;
     filters.appendChild(a);
@@ -803,14 +803,14 @@ main,footer{position:relative;z-index:1}
     swap();
   }
 
-  const pageOf = m => `../module-${m.title.toLowerCase()}.html`;
+  const pageOf = m => `module-${m.title.toLowerCase()}.html`;
   function showModule(i, focusTool) {
     const m = modules[i];
     let hash = "";
     if (focusTool) {
       const g = groups.find(x => x.name.toLowerCase() === m.title.toLowerCase());
       const tool = g && g.tools.find(x => x[1] === focusTool);
-      if (tool) { location.href = `../tool-${tool[0].toLowerCase()}.html`; return; }
+      if (tool) { location.href = `tool-${tool[0].toLowerCase()}.html`; return; }
     }
     location.href = pageOf(m) + hash;
   }
