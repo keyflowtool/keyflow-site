@@ -270,48 +270,6 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       ["n","<b>MayaSketch.</b> Draw review notes right on the viewport, frame by frame: brush, highlighter, shapes, text, eraser and laser pointer, with tablet pressure for size and opacity and onion ghosts of your drawings."],
       ["n","<b>Record your review as a video with audio.</b> Talk through your notes while you draw and play, and save it as an MP4."],
       ["f","Maya could crash when closing with <b>Onion Skin</b> turned on."]]},
-    { v:"1.6.9.1", d:"2026-11-14", t:"Arc Editor", big:true, c:[
-      ["n","<b>Arc Editor.</b> Edit the path of your animation right in the viewport: drag the key points and their handles, and the keys are written when you release the mouse. Several controls at once, FK arms (the shoulder and elbow rotate to reach the point) and animation layers."],
-      ["i","Cleaner windows for <b>MotionTrail</b>, <b>Onion Skin</b> and <b>Line of Action</b>."],
-      ["f","A hotkey assigned from KeyFlow no longer triggers Maya's own action for that key too."],
-      ["f","Small fixes and stability improvements."]]},
-    { v:"1.6.8.2", d:"2026-11-11", t:"Small fixes", c:[
-      ["f","Small fixes and stability improvements."]]},
-    { v:"1.6.8", d:"2026-11-11", t:"Line of Action, faster Onion Skin, exact MotionTrail", big:true, c:[
-      ["n","<b>Line of Action.</b> A live line through the controls you pick, in order, to read the flow of the pose."],
-      ["i","<b>Select Hierarchy Animated</b> about 100× faster, from anything selected; right-click for Controls Only or Isolate."],
-      ["i","<b>Onion Skin</b> redraws only the frames that changed, and reopens instantly."],
-      ["f","<b>MotionTrail</b> follows the exact path on rigs with constraints and layers, and keeps Maya light."],
-      ["i","<b>Grips</b> has a cleaner window, and every help window shares one style."]]},
-    { v:"1.6.7", d:"2026-11-08", t:"Pivot Grab / Release, Grips and Onion Skin", big:true, c:[
-      ["n","<b>Pivot Grab / Release.</b> A temp pivot that follows an object and lets it go, as many times as you need. Move it from one object to another without moving the rig; Bake turns it into regular keys on your controls."],
-      ["n","<b>Grips.</b> A colored shape on each control: grab it and the control moves, with keys and undo as usual. Pick the shape, color and size, or edit the shape itself."],
-      ["n","<b>Onion Skin.</b> See the geometry and the grips before and after the current frame, with their outline, colors and opacity."],
-      ["i","<b>Select Opposite, Reset and Copy / Paste Animation</b> are faster, <b>Visibility Sets</b> is improved, and on-screen messages are easier to read."]]},
-    { v:"1.6.6", d:"2026-11-03", t:"Faster, exact Mirror", big:true, c:[
-      ["i","<b>Mirror Animation and Snapshot.</b> Up to 17× and 5 to 12× faster; Undo after Flip is almost instant."],
-      ["i","<b>Nudge Keys and Move Keys</b> work inside the timeline range, and the range stays highlighted."],
-      ["f","<b>Mirror</b> on rigs built with negative scale, and <b>Copy / Paste Keys</b> on controls with IK/FK blends."]]},
-    { v:"1.6.5", d:"2026-11-02", t:"Tangents", big:true, c:[
-      ["n","<b>Tangents section.</b> Blend to Tangent, Flow, Best Guess, Bounce and Cycle Match, plus Auto, Spline, Clamped, Linear, Flat and Plateau as sliders."],
-      ["n","<b>Spacing Blend.</b> Eases the keys between two poses into an S, keeping them on their frames."],
-      ["i","<b>Dynamics.</b> Branches, Jiggle, and ignore the COG per chain."],
-      ["i","<b>Hotkeys.</b> Organized in groups, every tangent slider with ±5 / 15 / 50 / 100, and a new Tangents group."]]},
-    { v:"1.6.4", d:"2026-10-29", t:"Visibility Sets", big:true, c:[
-      ["n","<b>Visibility Sets.</b> Hide and show any control, even when its visibility is locked, and build the character parts automatically from the rig root: Face, Hair, Hands, Feet, Front / Back Legs, Wings and Tail."],
-      ["i","<b>Select Sets</b> builds the whole character structure from the root control."]]},
-    { v:"1.6.3", d:"2026-10-27", t:"Copy / Paste Keys and Bake on N", big:true, c:[
-      ["i","<b>Copy / Paste Keys</b> pastes onto other attributes, onto selected keys and inside the highlighted time slider range."],
-      ["i","<b>Bake on N</b> gives cleaner tangents, and Stepped holds every key, the first and last included."],
-      ["i","<b>World Lock:</b> the path can follow a curve you draw."],
-      ["i","<b>Remove Static / Redundant:</b> picking an option in the right-click menu applies it at once."],
-      ["i","<b>Space Timing</b> has a Reset button."]]},
-    { v:"1.6.2", d:"2026-10-25", t:"Space Timing", big:true, c:[
-      ["n","<b>Space Timing.</b> Clean spacing between two keys: a smooth ease, timing charts, gravity, anticipation and overshoot, using only the keys you already have."],
-      ["i","<b>Smart Euler Filter</b> and <b>Fix Gimbal</b> are more reliable; Fix Gimbal leaves a control alone when it has no gimbal risk."],
-      ["i","General performance improvements."]]},
-    { v:"1.6.0", d:"2026-10-21", t:"Small bug fixes", big:true, c:[
-      ["f","Small bug fixes and improvements."]]},
   ];
   // Inside each release: New, then Improved, then Fixed.
   const ORDER = { "-":0, n:1, i:2, f:3 };
