@@ -780,7 +780,6 @@ main,footer{position:relative;z-index:1}
           <div class="big">${m.big}</div>
         </div>
         <div class="info">
-          <div class="row"><span class="cat">${m.tools.length} ${m.tools.length === 1 ? "outil" : "outils"}</span></div>
           <h3>${m.title}</h3>
           <p>${m.desc}</p>
           <ul class="tools">${m.tools.slice(0, 4).map(x => { const own = groups.find(y => y.name.toLowerCase() === m.title.toLowerCase()), t = (own && own.tools.find(y => y[1] === x)) || TOOL[x], p = t && icoPos(t[0]); return `<li data-tool="${x}">${p ? `<i class="ico" style="background-position:${p}"></i>` : `<i class="ico ico-code">${t ? t[0] : ""}</i>`}<div><b>${x}</b>${t ? `<small>${t[2]}</small>` : ""}</div></li>`; }).join("")}</ul>${m.tools.length > 4 ? `<span class="tools-more">+ ${m.tools.length - 4} ${m.tools.length - 4 === 1 ? "autre outil" : "autres outils"}</span>` : ""}
