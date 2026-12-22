@@ -250,8 +250,8 @@ html.kf-wait .tool-card:not(.kf-in){opacity:0}
 .mi-cell:hover,.mi-cell:focus-visible{outline:none}
 .mi-cell:hover .mi-ico,.mi-cell:focus-visible .mi-ico{transform:scale(1.15);stroke:var(--fg)}
 .mi-cell:hover .mi-count,.mi-cell:focus-visible .mi-count{color:var(--fg)}
-.mi-cell::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--c);transition:width .25s ease-out}
-.mi-cell:hover::after,.mi-cell:focus-visible::after{width:100%}
+.mi-cell::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--c);opacity:0;transition:opacity .3s ease-out}
+.mi-cell:hover::after,.mi-cell:focus-visible::after{opacity:1}
 @media (max-width:1100px){
   .mindex{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mi-cell:nth-child(7n){border-right:1px solid var(--line)}
@@ -346,7 +346,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .mhero .say{font-size:clamp(17px,1.6vw,20px);color:var(--fg);margin:18px 0 8px}
 .mhero .desc{color:var(--muted);max-width:36em;margin:0}
 .mi-cell.is-cur::before{opacity:1;background:color-mix(in srgb,var(--lime) 30%,transparent)}
-.mi-cell.is-cur::after{width:100%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.mi-cell.is-cur::after{opacity:1;background:var(--lime);box-shadow:0 0 12px var(--lime)}
 .mi-cell.is-cur .mi-ico{stroke:var(--lime)}
 .mi-cell.is-cur .mi-name{color:var(--lime)}
 .mhero + .sec .mindex{margin-block:clamp(24px,3vw,36px)}
