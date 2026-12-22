@@ -354,9 +354,9 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .pager a{display:flex;flex-direction:column;gap:4px;text-decoration:none;padding:11px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0;flex:none}
 .pager a{position:relative;isolation:isolate;overflow:hidden;--tc:color-mix(in srgb,#6f9101 60%,#ffffff 28%)}
 .pager a::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,#6f9101 22%,transparent);opacity:0;transition:opacity .18s}
-.pager a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--tc);transition:width .25s ease-out}
+.pager a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--tc);opacity:0;transition:opacity .3s ease-out}
 .pager a:hover::before,.pager a:focus-visible::before{opacity:1}
-.pager a:hover::after,.pager a:focus-visible::after{width:100%}
+.pager a:hover::after,.pager a:focus-visible::after{opacity:1}
 .pager small{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .pager b{font:600 18px var(--display)}
 .pager .nx{text-align:right;align-items:flex-end}

@@ -359,16 +359,16 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
 .sib a{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px 16px;text-decoration:none;color:var(--fg);font:600 14px var(--body);border-right:1px solid #2c322b;border-bottom:1px solid #2c322b;margin:0 -1px -1px 0}
 .sib a b{font:700 10.5px var(--mono);color:var(--dim);min-width:30px}
 .sib a::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,#6f9101 22%,transparent);opacity:0;transition:opacity .18s}
-.sib a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:color-mix(in srgb,#6f9101 60%,#ffffff 28%);transition:width .25s ease-out}
-.sib a:hover::before{opacity:1} .sib a:hover::after{width:100%}
+.sib a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:color-mix(in srgb,#6f9101 60%,#ffffff 28%);opacity:0;transition:opacity .3s ease-out}
+.sib a:hover::before{opacity:1} .sib a:hover::after{opacity:1}
 .sib a.is-cur::before{opacity:1;background:color-mix(in srgb,var(--lime) 30%,transparent)}
-.sib a.is-cur::after{width:100%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.sib a.is-cur::after{opacity:1;background:var(--lime);box-shadow:0 0 12px var(--lime)}
 .sib a.is-cur, .sib a.is-cur b{color:var(--lime)}
 .pager{display:flex;justify-content:center;align-items:stretch;gap:12px;padding-block:36px 8px}
 .pager a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:4px;text-decoration:none;padding:11px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0;flex:none}
 .pager a::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,#6f9101 22%,transparent);opacity:0;transition:opacity .18s}
-.pager a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:color-mix(in srgb,#6f9101 60%,#ffffff 28%);transition:width .25s ease-out}
-.pager a:hover::before{opacity:1} .pager a:hover::after{width:100%}
+.pager a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:color-mix(in srgb,#6f9101 60%,#ffffff 28%);opacity:0;transition:opacity .3s ease-out}
+.pager a:hover::before{opacity:1} .pager a:hover::after{opacity:1}
 .pager small{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .pager b{font:600 18px var(--display)}
 .pager .nx{text-align:right;align-items:flex-end}
