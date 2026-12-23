@@ -161,7 +161,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
       <h1>What's new in <span>KeyFlow</span></h1>
       <p>Updates are free, and each one installs on top of the version you have.</p>
       <div class="head-row">
-        <a class="pill cur" id="latest-pill" href="#v1.7.14">Latest: 1.7.14</a>
+        <a class="pill cur" id="latest-pill" href="#v1.7.15">Latest: 1.7.15</a>
       </div>
     </div>
   </section>
@@ -200,6 +200,13 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
   addEventListener("pageshow", e => { if (e.persisted) { kfMoved = false; toTop(); } });
   // n = new, i = improved, f = fixed
   const R = [
+    { v:"1.7.15", d:"2026-12-23", t:"Animated toolbar and a rebuilt Space Switch", big:true, c:[
+      ["n","<b>Animated toolbar.</b> Icons that grow under the mouse and sliders that open inside the bar. Turn it on from the wrench menu &gt; Design &gt; Animated. Classic stays as it was."],
+      ["n","<b>Select Through Gizmo.</b> Click what is behind the manipulator."],
+      ["i","<b>Space Switch</b> rebuilt: one window in 3 steps. Make a hand follow a prop, the head, the chest or the world from any frame, without jumps."],
+      ["i","<b>Space Switch:</b> fix the pose on the switch frame and the key before it adjusts by itself, also with Anim Layers."],
+      ["i","<b>Smart Go:</b> hold Prev / Next Frame to keep moving at the scene speed."],
+      ["f","Little fixes."] ] },
     { v:"1.7.14", d:"2026-12-21", t:"Aim props and a rebuilt FK Chain", c:[
       ["n","<b>Temp Controls: Aim Control</b> with Attach Prop / Release Prop: grab and release a prop from the current frame, without pops."],
       ["i","<b>Temp Controls:</b> FK Chain Control rebuilt: overlap on tails that follow the body, links in rig order, no tail deformation, no viewport flicker when switching World / Local / Parent."],
