@@ -89,7 +89,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;te
 /* Specs (2026-12-22, he picked "mosaic" after nine designs): four glass tiles, thin lime icon, value over its label,
    same cast shadow as the numbers box and the module index. */
 .specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 0;padding:0;list-style:none}
-.specs li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;padding:20px 20px;border-radius:18px;background:radial-gradient(140% 120% at 0% 0%,rgba(163,203,60,.10),transparent 55%),rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -30px rgba(0,0,0,.9)}
+.specs li{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:16px;align-items:center;padding:20px 20px;border-radius:18px;background:radial-gradient(140% 120% at 0% 0%,rgba(163,203,60,.10),transparent 55%),rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -30px rgba(0,0,0,.9)}
 .specs svg{grid-row:span 2;width:26px;height:26px;fill:none;stroke:var(--lime);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .specs b{font:600 18px/1.25 var(--display);color:var(--fg);white-space:nowrap}
 .specs small{font:500 13px/1.3 var(--body);color:var(--muted)}
@@ -104,7 +104,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;te
   .specs small,.specs .sp-long{display:none}
   .specs .sp-short{display:block}
 }
-@media (max-width:370px){.specs{gap:5px}.specs b{font-size:12px}}
+@media (max-width:370px){.specs{gap:5px}.specs b{font-size:12px}.stats-row span{letter-spacing:-.02em}}
 
 /* toolbar mock */
 .tb-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -149,22 +149,15 @@ a.tip:hover{border-color:var(--lime);background:var(--panel-2)}
 
 /* stats strip */
 .stats{margin-bottom:clamp(28px,3.5vw,44px)}
-/* 2026-12-20 (user: "este sector que abarca toda la pantalla acotarlo como el modulo que esta debajo, bordes redondeados"):
-   the numbers band is now a rounded box the width of the module index, same border, fill and shadow. */
-.stats-row{border:1px solid #333a32;border-radius:18px;overflow:hidden;background:#191c19;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px -30px rgba(0,0,0,.9)}
-.stats-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.stats-row div{padding-block:26px;display:flex;flex-direction:column;gap:6px;border-left:1px solid #2c322b;padding-left:clamp(16px,2vw,24px)}
-.stats-row div:first-child{border-left:0}
-.stats-row b{font:600 clamp(36px,4.4vw,56px)/1 var(--display);color:var(--lime);font-variant-numeric:tabular-nums}
-.stats-row b .plus{font-size:.62em;vertical-align:.32em;margin-right:2px}
-/* TOOLS starts under the 8, not under the small "+": an invisible "+" of the same size goes in front of it. */
-.stats-row .has-plus span::before{content:"+";font:600 calc(clamp(36px,4.4vw,56px) * .62)/0 var(--display);letter-spacing:0;margin-right:2px;visibility:hidden;display:inline-block;height:0;overflow:hidden}
+/* 2026-12-22 (user: "de el mismo diseño"): five glass tiles like .specs, number over its label, centered. */
+.stats-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.stats-row div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:22px 14px 20px;border-radius:18px;background:radial-gradient(140% 120% at 0% 0%,rgba(163,203,60,.10),transparent 55%),rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -30px rgba(0,0,0,.9)}
+.stats-row b{position:relative;font:600 clamp(36px,4.4vw,56px)/1 var(--display);color:var(--lime);font-variant-numeric:tabular-nums}
+.stats-row b .plus{position:absolute;right:100%;top:.2em;font-size:.62em;line-height:1;margin-right:2px}  /* hangs outside: 87 itself is centered */
 .stats-row b.o{color:var(--orange)}
-.stats-row span{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stats-row span{font:500 13px/1.3 var(--body);color:var(--muted);text-wrap:balance}
 @media (max-width:760px){
   .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats-row div{border-left:0;padding-left:20px;border-top:1px solid #2c322b}
-  .stats-row div:nth-child(-n+2){border-top:0}
   .stats-row div:last-child{grid-column:1/-1}
 }
 
@@ -256,7 +249,7 @@ section{scroll-margin-top:80px}
 
 /* module index (framed 7 x 2) */
 .mindex{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid #333a32;border-radius:18px;overflow:hidden;background:#191c19;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px -30px rgba(0,0,0,.9);margin-block:clamp(24px,2.5vw,36px)}
-@media (max-width:600px){.stats-row,.mindex{border-radius:14px}}  /* same corners as the .specs tiles: 18 px, 14 on phones */
+@media (max-width:600px){.stats-row div,.mindex{border-radius:14px}}  /* same corners as the .specs tiles: 18 px, 14 on phones */
 .mindex .mi-cell{border-color:#2c322b}
 #modules .sec-head{margin-bottom:0}
 .mi-cell{--g:#6f9101;--c:color-mix(in srgb,var(--g) 60%,#ffffff 28%);position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:20px 18px;text-decoration:none;color:var(--fg);isolation:isolate;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .18s}
@@ -389,13 +382,11 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 }
 /* Small phones (2026-11-22, he: "1 solo renglon"): the five numbers in ONE row, number on top, label under it. */
 @media (max-width:560px){
-  .stats-row{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .stats-row div,.stats-row div:nth-child(-n+2){flex-direction:column;align-items:center;text-align:center;gap:5px;padding:14px 3px;border-top:0;border-left:1px solid var(--line)}
-  .stats-row div:first-child{border-left:0}
+  .stats-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .stats-row div{gap:5px;padding:12px 2px 11px}
   .stats-row div:last-child{grid-column:auto}
   .stats-row b{font-size:24px}
-  .stats-row .has-plus span::before{display:none}
-  .stats-row span{font-size:7.5px;letter-spacing:.04em;line-height:1.3}
+  .stats-row span{font-size:9px;line-height:1.25}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -447,7 +438,7 @@ main,footer{position:relative;z-index:1}
         <h1 style="margin-top:14px"><span style="word-break:keep-all">アニメーターの<wbr>ツールキット<br><span class="l">Autodesk Maya <wbr>のために。</span></span></h1>
         <p class="lede">アニメーションの邪魔になる作業のために、KeyFlow を作りました。</p>
         <ul class="specs">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><b class="sp-long">2024 · 2026 · 2027</b><b class="sp-short">24·26·27</b><small>Autodesk Maya</small></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><b class="sp-long">2024 · 2026 · 2027</b><b class="sp-short">24 · 26 · 27</b><small>Autodesk Maya</small></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><b>Windows</b><small>OS</small></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a3.5 3.5 0 1 0 0 7c3 0 5-7 8-7a3.5 3.5 0 1 1 0 7c-3 0-5-7-8-7z"/></svg><b>永久</b><small>ライセンス</small></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M12 19h.01M8.5 15.4a5 5 0 0 1 7 0M5 11.9a10 10 0 0 1 5.2-2.7M19 11.9a10 10 0 0 0-2.3-1.7M2 8.4a15 15 0 0 1 4.2-2.6M22 8.4A15 15 0 0 0 10.7 4.6"/></svg><b class="sp-long">オフラインで動作</b><b class="sp-short">オフライン</b><small>ネット</small></li>
