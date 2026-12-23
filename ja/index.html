@@ -80,19 +80,14 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;te
 .hero h1{font-size:clamp(34px,4.4vw,56px);font-weight:600;letter-spacing:-.015em}
 .hero h1 .o{color:var(--orange)}
 .hero h1 .l{color:var(--lime)}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:34em;margin:24px 0 32px}
-.lede{text-wrap:pretty}
-.hero .lede:has(+ .lede-2){margin-bottom:10px}
-.lede-2{color:var(--fg);margin-top:0}
-.lede strong{color:var(--fg);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 /* Specs (2026-12-23, he picked option 3: "no deben estar en pills, como informativo normal"): plain row, small lime icon + text, no boxes. */
-.specs{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 32px}
+.specs{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 32px}
 .specs li{display:flex;align-items:center;gap:9px;font:500 16px/1.4 var(--body);color:var(--fg);white-space:nowrap}
 .specs svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--lime);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:900px){.specs{gap:10px 24px}.specs li{font-size:15px}}
 /* Phone: two columns, two rows. */
-@media (max-width:640px){.specs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px 16px;margin-top:22px}.specs li{font-size:14px;gap:8px}.specs svg{width:18px;height:18px}}
+@media (max-width:640px){.specs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px 16px;margin-top:20px}.specs li{font-size:14px;gap:8px}.specs svg{width:18px;height:18px}}
 @media (max-width:374px){.specs{gap:9px 12px}.specs li{font-size:13px;gap:6px}.stats-row span{letter-spacing:-.02em}}
 
 /* toolbar mock */
@@ -425,7 +420,6 @@ main,footer{position:relative;z-index:1}
       <div>
         <img class="hero-logo" src="../keyflow-logo.png" alt="KeyFlow ロゴ">
         <h1 style="margin-top:14px"><span style="word-break:keep-all">アニメーターの<wbr>ツールキット<br><span class="l">Autodesk Maya <wbr>のために。</span></span></h1>
-        <p class="lede">アニメーションの邪魔になる作業のために、KeyFlow を作りました。</p>
         <ul class="specs">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Maya 2024 · 2026 · 2027</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Windows</span></li>
