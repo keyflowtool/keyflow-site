@@ -12,7 +12,7 @@
   <url><loc>https://keyflowtool.com/module-mirror.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/module-reset.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/module-scale.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/module-select.html</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://keyflowtool.com/module-select.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://keyflowtool.com/module-temp.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/module-timing.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/module-trail.html</loc><lastmod>2026-10-20</lastmod></url>
@@ -75,6 +75,7 @@
   <url><loc>https://keyflowtool.com/tool-sbk.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-sc.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-sd.html</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://keyflowtool.com/tool-sg.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-sel.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-sf.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-sgo.html</loc><lastmod>2026-10-20</lastmod></url>
@@ -147,10 +148,10 @@
   <url><loc>https://keyflowtool.com/pt/module-scale.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/module-scale.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/ja/module-scale.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/es/module-select.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/pt/module-select.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/fr/module-select.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/ja/module-select.html</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://keyflowtool.com/es/module-select.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://keyflowtool.com/pt/module-select.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://keyflowtool.com/fr/module-select.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://keyflowtool.com/ja/module-select.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://keyflowtool.com/es/module-temp.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/pt/module-temp.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/module-temp.html</loc><lastmod>2026-10-20</lastmod></url>
@@ -399,6 +400,10 @@
   <url><loc>https://keyflowtool.com/pt/tool-sd.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/tool-sd.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/ja/tool-sd.html</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://keyflowtool.com/es/tool-sg.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://keyflowtool.com/pt/tool-sg.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://keyflowtool.com/fr/tool-sg.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://keyflowtool.com/ja/tool-sg.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://keyflowtool.com/es/tool-sel.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/pt/tool-sel.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/tool-sel.html</loc><lastmod>2026-10-20</lastmod></url>
