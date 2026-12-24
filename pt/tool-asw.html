@@ -330,6 +330,9 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .prose{max-width:46em;color:#d6dacf;font-size:16.5px}
 .prose p{margin:0 0 14px} .prose p:last-child{margin-bottom:0}
 /* "Good for:" and "Tip:" labels in the brand orange so they stand out from the text. */
+.tclip-credit{margin:8px 2px 0;text-align:right;font:500 12px/1.4 var(--body);color:var(--muted)}
+.tclip-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.tclip-credit a:hover{color:var(--fg)}
 .prose b{color:var(--orange);font-weight:700}
 .prose ul{margin:0 0 14px;padding-left:1.1em} .prose li{margin:4px 0}
 .keys-list{display:grid;gap:10px;max-width:46em}
@@ -387,9 +390,12 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
         <h1>Space Switch</h1>
         <p class="lede">Mude o que um controle segue sem saltos.</p>
       </div>
+      <div class="tclip-col">
       <div class="tclip" id="tclip">
         <video id="tclip-video" data-src="../media/tools/asw.mp4?v=20261224" poster="../media/tools/posters/asw.webp?v=20261224" muted loop playsinline preload="metadata" aria-label="Space Switch em ação"></video>
         <div class="tclip-dots" id="tclip-dots" hidden></div>
+      </div>
+      <p class="tclip-credit">Rigs do Mannequin: <a href="https://animatorsjourney.gumroad.com/l/lnugxj" target="_blank" rel="noopener">Animators Journey</a></p>
       </div>
     </div>
   </section>
