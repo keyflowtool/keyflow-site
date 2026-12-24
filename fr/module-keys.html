@@ -369,7 +369,7 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 </style>
 <script>/* 2026-12-07 (user: "~1 s with nothing on screen"): each tool card fades in AS SOON AS its own poster is decoded, always in grid order (left to right, 70 ms apart): card N waits for card N-1. Before, every card waited for the slowest poster. Safety: at 1.5 s the rest show anyway. */window.kfPoster=function(){if(document.readyState==="loading")return;var c=document.querySelectorAll(".tool-card"),now=performance.now();for(var i=0;i<c.length;i++){var e=c[i];if(e.kfIn)continue;var p=e.querySelector(".prev-poster");if(p&&!p.classList.contains("ok")&&now<1500)return;var at=Math.max(now,(window.kfLast||0)+70);window.kfLast=at;e.kfIn=1;(function(e,d){setTimeout(function(){e.classList.add("kf-in")},d)})(e,at-now)}};document.documentElement.classList.add("kf-wait");document.addEventListener("DOMContentLoaded",function(){kfPoster();setTimeout(kfPoster,1550)});</script>
-<script id="kf-clips">window.KF_CLIPS_T={"ck":["ck","ck-2","ck-3"],"bk":["bk","bk-2","bk-3"],"ra":["ra","ra-2"],"rsc":["rsc","rsc-2"],"skt":["skt","skt-2"],"mal":["mal","mal-2"]}</script>
+<script id="kf-clips">window.KF_CLIPS_T={"ck":["ck","ck-2","ck-3"],"bk":["bk","bk-2","bk-3"],"ra":["ra","ra-2"],"rsc":["rsc","rsc-2"],"skt":["skt","skt-2"],"sgo":["sgo","sgo-2"],"mal":["mal","mal-2"]}</script>
 </head>
 <body>
 <header class="nav">
@@ -574,8 +574,8 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
             <p>Colorez vos clés dans le time slider et le Graph Editor.</p>
           </div>
         </article>
-        <article class="card tool-card has-frame" id="sgo" data-v="20261029" style="--g:#1a5a6b">
-          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/sgo.webp?v=20261029" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
+        <article class="card tool-card has-frame" id="sgo" data-v="20261224" style="--g:#1a5a6b">
+          <div class="prev" aria-hidden="true"><img class="prev-poster" src="../media/tools/posters/sgo.webp?v=20261224" alt="" fetchpriority="high" onload="this.decode().catch(()=>0).then(()=>this.classList.add('ok')).then(()=>window.kfPoster&&kfPoster())" onerror="this.closest('.card').classList.remove('has-frame');this.remove();window.kfPoster&&kfPoster()">
             <div class="big">Smart&nbsp;Go (Frame&nbsp;/&nbsp;Key)</div>
           </div>
           <div class="info">
