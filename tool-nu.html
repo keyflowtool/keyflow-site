@@ -346,6 +346,9 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .kt-mouse .b{fill:#2a2f29}
 .kt-mouse .b.on{fill:var(--lime)}
 .kt-key{flex:none;min-width:42px;height:42px;display:grid;place-items:center;padding:0 8px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line-2);border-bottom-width:3px;font:700 11px var(--mono);color:var(--lime);letter-spacing:.04em;text-align:center}
+/* 2026-12-27 (user): what it does is the title, the combination goes below */
+.kt-txt span{margin:0;color:var(--fg);font-weight:600;font-size:16px}
+.kt-txt b{margin-top:4px}
 kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .gallery > *{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);display:block}
@@ -423,8 +426,8 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     <div class="wrap">
       <h2>How to use it</h2>
       <div class="keys-tiles">
-          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Left click</b><span>Nudge (current amount)</span></div></div>
-          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b on" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Right click</b><span>Amount, or type a Custom value</span></div></div>
+          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>Nudge (current amount)</span><b>Left click</b></div></div>
+          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b on" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>Amount, or type a Custom value</span><b>Right click</b></div></div>
       </div>
     </div>
   </section>
