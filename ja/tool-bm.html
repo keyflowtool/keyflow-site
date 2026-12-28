@@ -331,6 +331,12 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .tsec .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 .tsec h2{font:600 clamp(22px,2.4vw,28px)/1.1 var(--display);margin:0}
 .prose{max-width:46em;color:#d6dacf;font-size:16.5px}
+/* 2026-12-27 (user): the real menu icons explain each option; same grey as the KeyFlow menu */
+.prose ul.bm-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.prose .bm-list li{margin:0;display:flex;align-items:center;gap:14px;line-height:1.4}
+.bm-ico{flex:none;width:76px;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;background:#444}
+.bm-ico img{display:block;width:26px;height:26px}
+.bm-on{width:16px;height:16px;border-radius:4px;background:#5e8dc1;box-shadow:0 0 0 1.5px rgba(0,0,0,.47)}
 .prose p{margin:0 0 14px} .prose p:last-child{margin-bottom:0}
 /* "Good for:" and "Tip:" labels in the brand orange so they stand out from the text. */
 .prose b{color:var(--orange);font-weight:700}
@@ -350,6 +356,9 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
 .kt-mouse .b{fill:#2a2f29}
 .kt-mouse .b.on{fill:var(--lime)}
 .kt-key{flex:none;min-width:42px;height:42px;display:grid;place-items:center;padding:0 8px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line-2);border-bottom-width:3px;font:700 11px var(--mono);color:var(--lime);letter-spacing:.04em;text-align:center}
+/* 2026-12-27 (user): what it does is the title, the combination goes below */
+.kt-txt span{margin:0;color:var(--fg);font-weight:600;font-size:16px}
+.kt-txt b{margin-top:4px}
 kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .gallery > *{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);display:block}
@@ -418,10 +427,17 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <h2>できること</h2>
       <div class="prose">
 <p>タイムラインの範囲やフレームに名前と色を付けて、各アクションの始まりと終わりをいつでも把握できます。ブックマークはシーンと一緒に保存されます。</p>
-<p><b>Go to：</b> そのブックマークだけを再生。もう一度クリックすると元の範囲に戻ります。<br>
-<b>Panel：</b> すべてのブックマークを一覧で表示。名前や色の変更、移動ができます。<br>
-<b>Nudge：</b> Nudge でキーを動かすと、ブックマークも一緒に動きます。<br>
-<b>Import / Export：</b> ブックマークを別のシーンに持っていけます。</p>
+<ul class="bm-list">
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/goto.webp" width="26" height="26" alt=""></span><span><b>Go to Bookmark：</b> そのブックマークだけを再生。もう一度クリックすると元の範囲に戻ります。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/prev.webp" width="26" height="26" alt=""><img src="../media/tools/bm-icons/next.webp" width="26" height="26" alt=""></span><span><b>Previous / Next：</b> ブックマークからブックマークへ移動します。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/edit.webp" width="26" height="26" alt=""></span><span><b>Edit：</b> 名前や色を変更します。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/remove.webp" width="26" height="26" alt=""><img src="../media/tools/bm-icons/clear.webp" width="26" height="26" alt=""></span><span><b>Remove / Clear All：</b> 現在のもの、またはすべてを削除します。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/toggle.webp" width="26" height="26" alt=""></span><span><b>Show / Hide：</b> 削除せずにタイムラインをすっきりさせます。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><i class="bm-on"></i></span><span><b>Affected by Nudge Tools：</b> Nudge でキーを動かすと、一緒に動きます。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/quick_import.webp" width="26" height="26" alt=""><img src="../media/tools/bm-icons/quick_export.webp" width="26" height="26" alt=""></span><span><b>Quick Import / Export：</b> 2クリックで別のシーンに持っていけます。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/import.webp" width="26" height="26" alt=""><img src="../media/tools/bm-icons/export.webp" width="26" height="26" alt=""></span><span><b>Import / Export：</b> ファイルに保存、または読み込みます。</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="../media/tools/bm-icons/panel.webp" width="26" height="26" alt=""></span><span><b>Time Bookmarks Panel：</b> すべてを一覧で表示します。</span></li>
+</ul>
 <p><b>用途：</b> ゲーム用のサイクル、長いショット、アクションの多いシーン。</p>
       </div>
     </div>
@@ -431,11 +447,11 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     <div class="wrap">
       <h2>使い方</h2>
       <div class="keys-tiles">
-          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>左クリック</b><span>新しいブックマーク</span></div></div>
-          <div class="kt"><span class="kt-key">CTRL</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Ctrl + 左クリック</b><span>次のブックマーク</span></div></div>
-          <div class="kt"><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Shift + 左クリック</b><span>前のブックマーク</span></div></div>
-          <div class="kt"><span class="kt-key">CTRL</span><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Ctrl + Shift + 左クリック</b><span>ブックマークへ移動</span></div></div>
-          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b on" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>右クリック</b><span>すべてのオプション</span></div></div>
+          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>新しいブックマーク</span><b>左クリック</b></div></div>
+          <div class="kt"><span class="kt-key">CTRL</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>次のブックマーク</span><b>Ctrl + 左クリック</b></div></div>
+          <div class="kt"><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>前のブックマーク</span><b>Shift + 左クリック</b></div></div>
+          <div class="kt"><span class="kt-key">CTRL</span><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>ブックマークへ移動</span><b>Ctrl + Shift + 左クリック</b></div></div>
+          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b on" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>すべてのオプション</span><b>右クリック</b></div></div>
       </div>
     </div>
   </section>

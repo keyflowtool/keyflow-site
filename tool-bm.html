@@ -331,6 +331,12 @@ footer .contact a{color:var(--fg);font-weight:600;user-select:all}
 .tsec .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 .tsec h2{font:600 clamp(22px,2.4vw,28px)/1.1 var(--display);margin:0}
 .prose{max-width:46em;color:#d6dacf;font-size:16.5px}
+/* 2026-12-27 (user): the real menu icons explain each option; same grey as the KeyFlow menu */
+.prose ul.bm-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.prose .bm-list li{margin:0;display:flex;align-items:center;gap:14px;line-height:1.4}
+.bm-ico{flex:none;width:76px;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;background:#444}
+.bm-ico img{display:block;width:26px;height:26px}
+.bm-on{width:16px;height:16px;border-radius:4px;background:#5e8dc1;box-shadow:0 0 0 1.5px rgba(0,0,0,.47)}
 .prose p{margin:0 0 14px} .prose p:last-child{margin-bottom:0}
 /* "Good for:" and "Tip:" labels in the brand orange so they stand out from the text. */
 .prose b{color:var(--orange);font-weight:700}
@@ -350,6 +356,9 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
 .kt-mouse .b{fill:#2a2f29}
 .kt-mouse .b.on{fill:var(--lime)}
 .kt-key{flex:none;min-width:42px;height:42px;display:grid;place-items:center;padding:0 8px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line-2);border-bottom-width:3px;font:700 11px var(--mono);color:var(--lime);letter-spacing:.04em;text-align:center}
+/* 2026-12-27 (user): what it does is the title, the combination goes below */
+.kt-txt span{margin:0;color:var(--fg);font-weight:600;font-size:16px}
+.kt-txt b{margin-top:4px}
 kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .gallery > *{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);display:block}
@@ -417,10 +426,17 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
       <h2>What it does</h2>
       <div class="prose">
 <p>Mark any range or frame of the timeline with a name and a color, and always know where each action starts and ends. Bookmarks are saved with your scene.</p>
-<p><b>Go to:</b> play only that bookmark. Click again to get your full range back.<br>
-<b>Panel:</b> all your bookmarks in one list, to rename, recolor or jump to any of them.<br>
-<b>Nudge:</b> bookmarks follow your keys when you nudge them.<br>
-<b>Import / Export:</b> take your bookmarks to another scene.</p>
+<ul class="bm-list">
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/goto.webp" width="26" height="26" alt=""></span><span><b>Go to Bookmark:</b> play only that bookmark. Click again to get your full range back.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/prev.webp" width="26" height="26" alt=""><img src="media/tools/bm-icons/next.webp" width="26" height="26" alt=""></span><span><b>Previous / Next:</b> jump from one bookmark to another.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/edit.webp" width="26" height="26" alt=""></span><span><b>Edit:</b> change its name or color.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/remove.webp" width="26" height="26" alt=""><img src="media/tools/bm-icons/clear.webp" width="26" height="26" alt=""></span><span><b>Remove / Clear All:</b> delete the current one, or all of them.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/toggle.webp" width="26" height="26" alt=""></span><span><b>Show / Hide:</b> clear the timeline without losing them.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><i class="bm-on"></i></span><span><b>Affected by Nudge Tools:</b> they follow your keys when you nudge them.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/quick_import.webp" width="26" height="26" alt=""><img src="media/tools/bm-icons/quick_export.webp" width="26" height="26" alt=""></span><span><b>Quick Import / Export:</b> take them to another scene in two clicks.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/import.webp" width="26" height="26" alt=""><img src="media/tools/bm-icons/export.webp" width="26" height="26" alt=""></span><span><b>Import / Export:</b> save them to a file, or load one.</span></li>
+<li><span class="bm-ico" aria-hidden="true"><img src="media/tools/bm-icons/panel.webp" width="26" height="26" alt=""></span><span><b>Time Bookmarks Panel:</b> all of them in one list.</span></li>
+</ul>
 <p><b>Good for:</b> game cycles, long shots and scenes with many actions.</p>
       </div>
     </div>
@@ -430,11 +446,11 @@ kbd{font:700 11.5px var(--mono);color:var(--fg);background:var(--panel-2);border
     <div class="wrap">
       <h2>How to use it</h2>
       <div class="keys-tiles">
-          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Left click</b><span>New bookmark</span></div></div>
-          <div class="kt"><span class="kt-key">CTRL</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Ctrl + left click</b><span>Next bookmark</span></div></div>
-          <div class="kt"><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Shift + left click</b><span>Previous bookmark</span></div></div>
-          <div class="kt"><span class="kt-key">CTRL</span><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Ctrl + Shift + left click</b><span>Go to the bookmark</span></div></div>
-          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b on" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><b>Right click</b><span>All the options</span></div></div>
+          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>New bookmark</span><b>Left click</b></div></div>
+          <div class="kt"><span class="kt-key">CTRL</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>Next bookmark</span><b>Ctrl + left click</b></div></div>
+          <div class="kt"><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>Previous bookmark</span><b>Shift + left click</b></div></div>
+          <div class="kt"><span class="kt-key">CTRL</span><span class="kt-key">SHIFT</span><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b on" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>Go to the bookmark</span><b>Ctrl + Shift + left click</b></div></div>
+          <div class="kt"><svg class="kt-mouse" viewBox="0 0 30 42" aria-hidden="true"><path class="b" d="M15 3H11A8 8 0 0 0 3 11V17H15Z"/><path class="b on" d="M15 3H19A8 8 0 0 1 27 11V17H15Z"/><rect class="o" x="3" y="3" width="24" height="36" rx="12"/><path class="o" d="M3 17H27M15 3V17"/></svg><div class="kt-txt"><span>All the options</span><b>Right click</b></div></div>
       </div>
     </div>
   </section>
