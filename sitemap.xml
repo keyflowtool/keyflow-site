@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://keyflowtool.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://keyflowtool.com/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://keyflowtool.com/faq.html</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://keyflowtool.com/changelog.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://keyflowtool.com/changelog.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://keyflowtool.com/module-align.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/module-blend.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/module-camera.html</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://keyflowtool.com/module-camera.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://keyflowtool.com/module-copy.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/module-hotkeys.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/module-keys.html</loc><lastmod>2026-10-20</lastmod></url>
@@ -27,6 +27,7 @@
   <url><loc>https://keyflowtool.com/tool-bi.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-bk.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-bm.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://keyflowtool.com/tool-mp4.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-bn.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-ca.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-ck.html</loc><lastmod>2026-10-20</lastmod></url>
@@ -105,10 +106,10 @@
   <url><loc>https://keyflowtool.com/tool-xfcr.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-xfcw.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/tool-spb.html</loc><lastmod>2026-11-01</lastmod></url>
-  <url><loc>https://keyflowtool.com/es/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://keyflowtool.com/pt/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://keyflowtool.com/fr/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://keyflowtool.com/ja/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://keyflowtool.com/es/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/pt/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/fr/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/ja/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://keyflowtool.com/es/faq.html</loc><lastmod>2026-10-21</lastmod></url>
   <url><loc>https://keyflowtool.com/pt/faq.html</loc><lastmod>2026-10-21</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/faq.html</loc><lastmod>2026-10-21</lastmod></url>
@@ -121,10 +122,10 @@
   <url><loc>https://keyflowtool.com/pt/module-blend.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/module-blend.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/ja/module-blend.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/es/module-camera.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/pt/module-camera.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/fr/module-camera.html</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://keyflowtool.com/ja/module-camera.html</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://keyflowtool.com/es/module-camera.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/pt/module-camera.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/fr/module-camera.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/ja/module-camera.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://keyflowtool.com/es/module-copy.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/pt/module-copy.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/module-copy.html</loc><lastmod>2026-10-20</lastmod></url>
@@ -209,6 +210,10 @@
   <url><loc>https://keyflowtool.com/pt/tool-bm.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/tool-bm.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://keyflowtool.com/ja/tool-bm.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://keyflowtool.com/es/tool-mp4.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/pt/tool-mp4.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/fr/tool-mp4.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://keyflowtool.com/ja/tool-mp4.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://keyflowtool.com/es/tool-bn.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/pt/tool-bn.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://keyflowtool.com/fr/tool-bn.html</loc><lastmod>2026-10-20</lastmod></url>
