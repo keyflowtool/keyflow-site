@@ -216,8 +216,9 @@ section{scroll-margin-top:80px}
 .info p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
 /* 2026-12-21 (user picked option B): the first 4 tools with their icon and what they do, then "+ N more tools" */
 .tools{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line)}
-.tools li{display:flex;gap:9px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
-.tools li:hover{background:color-mix(in srgb,#6f9101 22%,transparent)}
+.tools li{display:flex;gap:9px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;isolation:isolate}
+.tools li::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;background:color-mix(in srgb,#6f9101 22%,transparent);opacity:0;transition:opacity .15s}
+.tools li:hover::before{opacity:1}
 .tools li:hover b{color:var(--lime)}
 .tools .ico{margin-top:1px;width:20px;height:20px;min-width:20px}
 .tools .ico-code{background:color-mix(in srgb,var(--g) 60%,#111);border-radius:5px;font:700 8px/20px var(--mono);font-style:normal;color:#e9eee2;text-align:center;letter-spacing:-.02em}
