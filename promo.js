@@ -8,7 +8,7 @@
   "use strict";
 
   // --- When the promo ends (local time). After this, the splash never shows. ---
-  var END = new Date(2027, 0, 2, 23, 59, 59).getTime(); // Jan 2, 2027 23:59:59
+  var END = new Date(2027, 0, 3, 23, 59, 59).getTime(); // Jan 3, 2027 23:59:59
   if (Date.now() > END) return;
 
   // Once per session.
@@ -19,27 +19,27 @@
 
   var T = {
     en: { badge: "END OF YEAR", off: "25% OFF", title: "KeyFlow",
-          sub: "One payment, yours forever \u2014 works offline for good. 25% off for 48 hours only.",
+          sub: "One payment, yours forever \u2014 works offline for good. 25% off until January 3.",
           cta: "Get 25% off", dismiss: "No thanks, keep browsing",
           codeLabel: "USE CODE", copied: "Copied!", note: "Applied automatically at checkout.",
           ends: "Ends in", u: ["Days", "Hrs", "Min", "Sec"], close: "Close" },
     es: { badge: "FIN DE A\u00d1O", off: "25% OFF", title: "KeyFlow",
-          sub: "Un solo pago, tuyo para siempre \u2014 funciona sin internet. 25% de descuento, solo 48 horas.",
+          sub: "Un solo pago, tuyo para siempre \u2014 funciona sin internet. 25% de descuento hasta el 3 de enero.",
           cta: "Quiero el 25%", dismiss: "No, gracias \u2014 seguir navegando",
           codeLabel: "USA EL C\u00d3DIGO", copied: "\u00a1Copiado!", note: "Se aplica solo al pagar.",
           ends: "Termina en", u: ["D\u00edas", "Hrs", "Min", "Seg"], close: "Cerrar" },
     pt: { badge: "FIM DE ANO", off: "25% OFF", title: "KeyFlow",
-          sub: "Um \u00fanico pagamento, seu para sempre \u2014 funciona offline. 25% de desconto, s\u00f3 48 horas.",
+          sub: "Um \u00fanico pagamento, seu para sempre \u2014 funciona offline. 25% de desconto at\u00e9 3 de janeiro.",
           cta: "Quero 25% de desconto", dismiss: "N\u00e3o, obrigado \u2014 continuar",
           codeLabel: "USE O C\u00d3DIGO", copied: "Copiado!", note: "Aplicado automaticamente no checkout.",
           ends: "Termina em", u: ["Dias", "Hrs", "Min", "Seg"], close: "Fechar" },
     fr: { badge: "FIN D'ANN\u00c9E", off: "-25%", title: "KeyFlow",
-          sub: "Un seul paiement, \u00e0 vous pour toujours \u2014 fonctionne hors ligne. 25% pendant 48 heures seulement.",
+          sub: "Un seul paiement, \u00e0 vous pour toujours \u2014 fonctionne hors ligne. 25% de r\u00e9duction jusqu'au 3 janvier.",
           cta: "Profiter des 25%", dismiss: "Non merci, continuer",
           codeLabel: "CODE", copied: "Copi\u00e9 !", note: "Appliqu\u00e9e automatiquement au paiement.",
           ends: "Se termine dans", u: ["Jours", "Hrs", "Min", "Sec"], close: "Fermer" },
     ja: { badge: "\u5e74\u672b\u30bb\u30fc\u30eb", off: "25% OFF", title: "KeyFlow",
-          sub: "\u4e00\u5ea6\u306e\u8cfc\u5165\u3067\u6c38\u4e45\u306b\u4f7f\u3048\u307e\u3059\u2014\u30aa\u30d5\u30e9\u30a4\u30f3\u3067\u3082\u52d5\u4f5c\u3002\u6b8b\u308a48\u6642\u9593\u3002",
+          sub: "\u4e00\u5ea6\u306e\u8cfc\u5165\u3067\u6c38\u4e45\u306b\u4f7f\u3048\u307e\u3059\u2014\u30aa\u30d5\u30e9\u30a4\u30f3\u3067\u3082\u52d5\u4f5c\u30021\u67083\u65e5\u307e\u306725%\u30aa\u30d5\u3002",
           cta: "25%\u30aa\u30d5\u3067\u8cfc\u5165", dismiss: "\u9589\u3058\u3066\u898b\u308b",
           codeLabel: "\u30af\u30fc\u30dd\u30f3\u30b3\u30fc\u30c9", copied: "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", note: "\u30c1\u30a7\u30c3\u30af\u30a2\u30a6\u30c8\u6642\u306b\u81ea\u52d5\u9069\u7528\u3002",
           ends: "\u7d42\u4e86\u307e\u3067", u: ["\u65e5", "\u6642", "\u5206", "\u79d2"], close: "\u9589\u3058\u308b" }
